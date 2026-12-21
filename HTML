@@ -1,0 +1,7289 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Parts Flow — Quản lý &amp; Chỉnh sửa Excel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+  :root {
+
+    --bg: #f4f7fc;
+
+    --bg-soft: #eef3fb;
+
+    --surface: #ffffff;
+
+    --surface-2: #f8fafd;
+
+    --border: #e2e8f2;
+
+    --border-strong: #cbd5e1;
+
+    --text: #16233a;
+
+    --text-2: #475569;
+
+    --muted: #7c8aa0;
+
+ 
+
+    --primary: #2563eb;
+
+    --primary-hover: #1d4ed8;
+
+    --primary-soft: #eff6ff;
+
+    --primary-ring: rgba(37, 99, 235, 0.18);
+
+ 
+
+    --success: #059669;
+
+    --success-bg: #dcfce7;
+
+    --success-text: #166534;
+
+ 
+
+    --info: #0284c7;
+
+    --info-bg: #e0f2fe;
+
+    --info-text: #075985;
+
+ 
+
+    --warn: #d97706;
+
+    --warn-bg: #fef3c7;
+
+    --warn-text: #92400e;
+
+ 
+
+    --danger: #dc2626;
+
+    --danger-bg: #fee2e2;
+
+    --danger-text: #991b1b;
+
+ 
+
+    --slate-bg: #f1f5f9;
+
+    --slate-text: #475569;
+
+ 
+
+    --radius-sm: 8px;
+
+    --radius: 12px;
+
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+    --shadow: 0 4px 20px rgba(30, 64, 175, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+
+    --shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.12);
+
+    --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  }
+
+ 
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+
+    margin: 0;
+
+    font: 14px/1.5 var(--font);
+
+    color: var(--text);
+
+    background:
+
+      radial-gradient(circle at 0% 0%, #e9f1ff 0%, transparent 42%),
+
+      radial-gradient(circle at 100% 0%, #ecfdf5 0%, transparent 36%),
+
+      var(--bg);
+
+    -webkit-font-smoothing: antialiased;
+
+  }
+
+ 
+
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  .hide { display: none !important; }
+
+  .muted { color: var(--muted); }
+
+  .mono { font-variant-numeric: tabular-nums; }
+
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .spacer { flex: 1; }
+
+  .svg-ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+ 
+
+  /* ===== Buttons ===== */
+
+  .btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 8px 14px;
+
+    border-radius: var(--radius-sm);
+
+    border: 1px solid transparent;
+
+    background: var(--primary);
+
+    color: #fff;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.15s ease;
+
+    white-space: nowrap;
+
+  }
+
+  .btn:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-0.5px); }
+
+  .btn:active:not(:disabled) { transform: translateY(0); }
+
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--primary-ring); }
+
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+ 
+
+  .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: #dbeafe; }
+
+  .btn-soft:hover:not(:disabled) { background: #dbeafe; }
+
+ 
+
+  .btn-ghost { background: var(--surface); color: var(--text-2); border-color: var(--border); }
+
+  .btn-ghost:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
+
+ 
+
+  .btn-success { background: var(--success); color: #fff; }
+
+  .btn-success:hover:not(:disabled) { background: #047857; }
+
+ 
+
+  .btn-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #fde68a; }
+
+  .btn-warn:hover:not(:disabled) { background: #fde68a; }
+
+ 
+
+  .btn-danger { background: var(--danger-bg); color: var(--danger-text); border-color: #fecaca; }
+
+  .btn-danger:hover:not(:disabled) { background: #fecaca; }
+
+ 
+
+  .btn-dark { background: #1e293b; color: #fff; }
+
+  .btn-dark:hover:not(:disabled) { background: #0f172a; }
+
+ 
+
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+
+  .btn-icon { padding: 7px; }
+
+ 
+
+  /* ===== Inputs ===== */
+
+  .input, .select, .textarea {
+
+    padding: 8px 11px;
+
+    border: 1px solid var(--border-strong);
+
+    border-radius: var(--radius-sm);
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+  }
+
+  .input:focus, .select:focus, .textarea:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px var(--primary-ring);
+
+  }
+
+  .input-sm, .select-sm { padding: 6px 9px; font-size: 12px; }
+
+  .textarea { resize: vertical; min-height: 60px; }
+
+ 
+
+  label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+
+ 
+
+  /* ===== Cards ===== */
+
+  .card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+
+  }
+
+ 
+
+  /* ===== Badges / Tags ===== */
+
+  .tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 3px 9px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    line-height: 1.4;
+
+  }
+
+  .tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.8; }
+
+  .tag-draft { background: var(--slate-bg); color: var(--slate-text); }
+
+  .tag-in_progress { background: var(--info-bg); color: var(--info-text); }
+
+  .tag-submitted { background: var(--warn-bg); color: var(--warn-text); }
+
+  .tag-changes_requested { background: var(--danger-bg); color: var(--danger-text); }
+
+  .tag-approved { background: var(--success-bg); color: var(--success-text); }
+
+ 
+
+  .pill-mode {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 4px 10px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    border: 1px solid transparent;
+
+  }
+
+  .pill-demo { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+
+  .pill-cloud { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+ 
+
+  /* ===== Auth Screen ===== */
+
+  .auth-wrap {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 24px;
+
+  }
+
+  .auth-card {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    padding: 30px;
+
+    box-shadow: var(--shadow);
+
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+
+  .brand-logo {
+
+    width: 40px; height: 40px; border-radius: 11px;
+
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+
+    color: #fff;
+
+    display: grid; place-items: center;
+
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+
+    flex: none;
+
+  }
+
+  .brand-name { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; color: var(--text); line-height: 1.2; }
+
+  .brand-sub { font-size: 12px; color: var(--muted); }
+
+ 
+
+  .tabs {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 4px;
+
+    background: var(--bg-soft);
+
+    padding: 4px;
+
+    border-radius: 10px;
+
+    margin: 22px 0 18px;
+
+  }
+
+  .tab {
+
+    border: 0;
+
+    background: transparent;
+
+    padding: 8px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--text-2);
+
+    cursor: pointer;
+
+    transition: all 0.15s;
+
+  }
+
+  .tab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+ 
+
+  .auth-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 18px 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.6px;
+
+  }
+
+  .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+ 
+
+  .alert {
+
+    padding: 10px 12px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    border: 1px solid transparent;
+
+  }
+
+  .alert-info { background: var(--primary-soft); border-color: #bfdbfe; color: #1e40af; }
+
+  .alert-warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn-text); }
+
+  .alert-danger { background: var(--danger-bg); border-color: #fecaca; color: var(--danger-text); }
+
+  .alert-success { background: var(--success-bg); border-color: #bbf7d0; color: var(--success-text); }
+
+ 
+
+  /* ===== App Shell ===== */
+
+  .app { min-height: 100vh; display: flex; flex-direction: column; }
+
+  .topbar {
+
+    position: sticky; top: 0; z-index: 30;
+
+    height: 62px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex; align-items: center; gap: 12px;
+
+    padding: 0 20px;
+
+  }
+
+  .topbar .brand-logo { width: 34px; height: 34px; border-radius: 9px; }
+
+  .topbar .brand-name { font-size: 14px; }
+
+  .topbar .brand-sub { font-size: 11px; }
+
+ 
+
+  .save-indicator {
+
+    display: inline-flex; align-items: center; gap: 5px;
+
+    font-size: 12px; font-weight: 500;
+
+    color: var(--muted);
+
+    padding: 4px 10px;
+
+    border-radius: 999px;
+
+    background: var(--surface-2);
+
+    border: 1px solid var(--border);
+
+  }
+
+  .save-indicator.saving { color: var(--warn-text); background: var(--warn-bg); border-color: #fde68a; }
+
+  .save-indicator.saved { color: var(--success-text); background: var(--success-bg); border-color: #bbf7d0; }
+
+  .save-indicator.error { color: var(--danger-text); background: var(--danger-bg); border-color: #fecaca; }
+
+ 
+
+  .bell-btn { position: relative; }
+
+  .bell-badge {
+
+    position: absolute; top: -4px; right: -4px;
+
+    min-width: 18px; height: 18px; padding: 0 5px;
+
+    border-radius: 999px;
+
+    background: var(--danger);
+
+    color: #fff;
+
+    font-size: 10px; font-weight: 700;
+
+    display: grid; place-items: center;
+
+    border: 2px solid #fff;
+
+  }
+
+ 
+
+  .notif-panel {
+
+    position: fixed; right: 20px; top: 68px; z-index: 60;
+
+    width: 350px; max-width: calc(100vw - 32px);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-lg);
+
+    overflow: hidden;
+
+  }
+
+  .notif-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+
+  .notif-list { max-height: 360px; overflow: auto; }
+
+  .notif-item { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+
+  .notif-item.unread { background: #f5f9ff; border-left: 3px solid var(--primary); }
+
+  .notif-item time { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+
+ 
+
+  /* ===== Layout ===== */
+
+  .workspace { flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; padding: 18px 20px 28px; }
+
+  .app.fullscreen .sidebar { display: none; }
+
+  .app.fullscreen .workspace { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
+
+ 
+
+  .sidebar { display: flex; flex-direction: column; gap: 12px; align-self: start; position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow: auto; }
+
+  .side-card { padding: 14px; }
+
+  .side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+
+  .side-title { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); }
+
+  .side-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+ 
+
+  .drop-mini {
+
+    border: 1.5px dashed #bfdbfe;
+
+    background: #f8fbff;
+
+    border-radius: 10px;
+
+    padding: 11px 10px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: all 0.15s;
+
+    margin-bottom: 12px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+  }
+
+  .drop-mini:hover, .drop-mini.drag { background: #eff6ff; border-color: var(--primary); }
+
+  .drop-mini small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; font-size: 11px; }
+
+ 
+
+  /* ===== Folders in Sidebar ===== */
+
+  .folder-tree { display: flex; flex-direction: column; gap: 8px; }
+
+  .folder-card {
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    background: var(--surface);
+
+    overflow: hidden;
+
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+
+  }
+
+  .folder-card.active { border-color: #93c5fd; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08); }
+
+  .folder-card.drag-over { border: 1.5px dashed var(--primary); background: #eff6ff; box-shadow: 0 0 0 3px var(--primary-ring); }
+
+  .folder-head {
+
+    display: flex; align-items: center; gap: 6px;
+
+    padding: 8px 9px;
+
+    background: var(--surface-2);
+
+    cursor: pointer;
+
+    user-select: none;
+
+  }
+
+  .folder-head:hover { background: #eef4ff; }
+
+  .folder-chev { width: 14px; height: 14px; color: var(--muted); flex: none; transition: transform 0.15s; }
+
+  .folder-card.expanded .folder-chev { transform: rotate(90deg); }
+
+  .folder-ico { width: 16px; height: 16px; color: #f59e0b; flex: none; }
+
+  .folder-ico.ungrouped { color: var(--muted); }
+
+  .folder-name { font-size: 12.5px; font-weight: 700; color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .folder-count { font-size: 10.5px; font-weight: 700; color: var(--text-2); background: #e2e8f0; border-radius: 999px; padding: 1px 7px; flex: none; }
+
+  .folder-mini-btns { display: flex; align-items: center; gap: 1px; opacity: 0.72; }
+
+  .folder-head:hover .folder-mini-btns { opacity: 1; }
+
+  .mini-ico-btn {
+
+    border: 0; background: transparent; color: var(--text-2);
+
+    width: 22px; height: 22px; border-radius: 6px;
+
+    display: grid; place-items: center; cursor: pointer; font-size: 12px; padding: 0;
+
+  }
+
+  .mini-ico-btn:hover { background: #dbeafe; color: var(--primary); }
+
+  .mini-ico-btn.del:hover { background: var(--danger-bg); color: var(--danger); }
+
+  .folder-body { display: none; flex-direction: column; gap: 3px; padding: 6px; border-top: 1px solid var(--border); background: #fff; }
+
+  .folder-card.expanded .folder-body { display: flex; }
+
+  .folder-empty { padding: 10px 8px; text-align: center; font-size: 11px; color: var(--muted); }
+
+ 
+
+  .file-list { display: flex; flex-direction: column; gap: 4px; }
+
+  .file-item {
+
+    width: 100%;
+
+    text-align: left;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    border-radius: 8px;
+
+    padding: 8px 9px;
+
+    cursor: pointer;
+
+    transition: all 0.12s;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+  }
+
+  .file-item:hover { background: var(--surface-2); border-color: var(--border); }
+
+  .file-item.active { background: var(--primary-soft); border-color: #bfdbfe; }
+
+  .file-item-top { display: flex; align-items: center; gap: 6px; }
+
+  .file-item-name { font-size: 12.5px; font-weight: 600; color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .file-item-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--muted); }
+
+  .file-ico { color: var(--success); flex: none; width: 14px; height: 14px; }
+
+ 
+
+  /* ===== Folder Overview Grid ===== */
+
+  .folder-hero {
+
+    padding: 18px 20px;
+
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+
+    background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+
+  }
+
+  .folder-hero-icon {
+
+    width: 46px; height: 46px; border-radius: 12px;
+
+    background: #fef3c7; color: #d97706;
+
+    display: grid; place-items: center; flex: none;
+
+  }
+
+  .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 13px; }
+
+  .station-card {
+
+    padding: 15px;
+
+    display: flex; flex-direction: column; gap: 10px;
+
+    cursor: pointer; transition: all 0.15s; text-align: left;
+
+  }
+
+  .station-card:hover { border-color: #93c5fd; transform: translateY(-2px); box-shadow: var(--shadow); }
+
+  .station-card-title { font-size: 15px; font-weight: 700; color: var(--text); }
+
+  .station-card-orig { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .station-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-2); }
+
+ 
+
+  /* ===== Batch Upload Preview Table ===== */
+
+  .batch-table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: auto; max-height: 280px; }
+
+  .batch-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+  .batch-table th, .batch-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+
+  .batch-table th { position: sticky; top: 0; background: var(--surface-2); font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.4px; }
+
+  .batch-orig { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 11.5px; }
+
+  .name-badge-ok { font-size: 10.5px; color: var(--success-text); background: var(--success-bg); border-radius: 999px; padding: 2px 7px; font-weight: 600; white-space: nowrap; }
+
+  .name-badge-fallback { font-size: 10.5px; color: var(--warn-text); background: var(--warn-bg); border-radius: 999px; padding: 2px 7px; font-weight: 600; white-space: nowrap; }
+
+  .folder-inline-create { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+
+  .orig-file-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+ 
+
+  /* ===== Main Content ===== */
+
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+ 
+
+  .welcome {
+
+    padding: 56px 28px;
+
+    text-align: center;
+
+    background: var(--surface);
+
+    border: 1.5px dashed #cbd5e1;
+
+    border-radius: var(--radius-lg);
+
+  }
+
+  .welcome-icon {
+
+    width: 64px; height: 64px; margin: 0 auto 16px;
+
+    border-radius: 16px;
+
+    background: var(--primary-soft); color: var(--primary);
+
+    display: grid; place-items: center;
+
+  }
+
+  .welcome h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+
+  .welcome p { margin: 0 auto 22px; max-width: 480px; color: var(--text-2); font-size: 13.5px; }
+
+ 
+
+  /* File Header */
+
+  .file-header { padding: 16px 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+  .file-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .file-title h1 { margin: 0; font-size: 18px; font-weight: 700; color: var(--text); word-break: break-word; }
+
+  .file-meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+ 
+
+  /* Stats */
+
+  .stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+
+  .stat { padding: 13px 15px; display: flex; flex-direction: column; gap: 4px; }
+
+  .stat-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+  .stat-val { font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; }
+
+  .stat-val.blue { color: var(--primary); }
+
+  .stat-val.amber { color: var(--warn); }
+
+  .stat-val.red { color: var(--danger); }
+
+  .stat-val.green { color: var(--success); }
+
+ 
+
+  .progress-wrap { padding: 10px 16px; display: flex; align-items: center; gap: 14px; }
+
+  .progress-bar { flex: 1; height: 8px; background: var(--slate-bg); border-radius: 999px; overflow: hidden; }
+
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 999px; transition: width 0.25s ease; }
+
+ 
+
+  /* Toolbar */
+
+  .toolbar { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+  .toolbar-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .search-box { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+
+  .search-box .svg-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+  .search-box input { width: 100%; padding-left: 33px; }
+
+ 
+
+  .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  .fpill {
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    color: var(--text-2);
+
+    padding: 5px 11px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: all 0.12s;
+
+  }
+
+  .fpill:hover { border-color: var(--border-strong); background: var(--surface-2); }
+
+  .fpill.on { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+
+ 
+
+  .bulk-bar {
+
+    padding: 10px 14px;
+
+    background: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 10px;
+
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+
+    font-size: 12.5px; color: #1e3a8a;
+
+  }
+
+ 
+
+  /* Toggle Switch */
+
+  .switch-label {
+
+    display: inline-flex; align-items: center; gap: 7px;
+
+    font-size: 12px; font-weight: 600; color: var(--text-2);
+
+    cursor: pointer; user-select: none;
+
+    padding: 5px 10px; border-radius: 8px;
+
+    border: 1px solid var(--border); background: var(--surface-2);
+
+  }
+
+  .switch-label input { accent-color: var(--primary); width: 15px; height: 15px; margin: 0; }
+
+  .switch-label.on { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
+
+ 
+
+  /* ===== Editable Table ===== */
+
+  .table-card { overflow: hidden; }
+
+  .table-wrap { overflow: auto; max-height: calc(100vh - 360px); min-height: 280px; }
+
+  .app.fullscreen .table-wrap { max-height: calc(100vh - 220px); }
+
+ 
+
+  table.grid { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+
+  table.grid thead th {
+
+    position: sticky; top: 0; z-index: 10;
+
+    background: #f1f5fb;
+
+    color: var(--text-2);
+
+    font-size: 11.5px;
+
+    font-weight: 700;
+
+    text-align: left;
+
+    padding: 9px 10px;
+
+    border-bottom: 2px solid #d5dfef;
+
+    border-right: 1px solid #e5ecf6;
+
+    white-space: nowrap;
+
+    vertical-align: bottom;
+
+  }
+
+  table.grid thead th .col-let {
+
+    display: inline-block;
+
+    font-size: 10px; font-weight: 700;
+
+    color: var(--primary);
+
+    background: #e0ecff;
+
+    border-radius: 4px;
+
+    padding: 0 5px;
+
+    margin-bottom: 3px;
+
+    letter-spacing: 0.4px;
+
+  }
+
+  table.grid thead th.col-edit-head { background: #e8f1ff; color: #1e40af; }
+
+  table.grid thead th.col-check,
+
+  table.grid tbody td.col-check {
+
+    position: sticky; left: 0; z-index: 5; width: 38px; text-align: center;
+
+  }
+
+  table.grid thead th.col-check { z-index: 12; }
+
+  table.grid thead th.col-rownum,
+
+  table.grid tbody td.col-rownum {
+
+    position: sticky; left: 38px; z-index: 5; width: 52px; text-align: center;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--muted); font-size: 11.5px; font-weight: 600;
+
+  }
+
+  table.grid thead th.col-rownum { z-index: 12; }
+
+  table.grid tbody td.col-check,
+
+  table.grid tbody td.col-rownum { background: inherit; }
+
+ 
+
+  table.grid tbody tr { background: #ffffff; transition: background 0.1s; }
+
+  table.grid tbody tr:nth-child(even) { background: #fafcff; }
+
+  table.grid tbody tr:hover { background: #f0f6ff; }
+
+  table.grid tbody tr.row-selected { background: #e8f1ff !important; }
+
+  table.grid tbody tr.row-dirty td.col-rownum { box-shadow: inset 3px 0 0 var(--warn); }
+
+ 
+
+  table.grid tbody td {
+
+    padding: 7px 10px;
+
+    border-bottom: 1px solid #e9eef6;
+
+    border-right: 1px solid #f1f5f9;
+
+    vertical-align: middle;
+
+    max-width: 280px;
+
+    word-break: break-word;
+
+  }
+
+  .density-compact table.grid tbody td { padding: 4px 8px; font-size: 12px; }
+
+  .density-compact table.grid .cell-input { padding: 4px 7px; font-size: 12px; }
+
+ 
+
+  .cell-text { color: var(--text); white-space: pre-wrap; }
+
+  .cell-empty { color: #cbd5e1; }
+
+  .cell-input {
+
+    width: 100%;
+
+    min-width: 130px;
+
+    padding: 6px 9px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: var(--text);
+
+    font-size: 12.5px;
+
+    transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+
+  }
+
+  .cell-input:hover { border-color: #94a3b8; }
+
+  .cell-input:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px var(--primary-ring);
+
+    background: #fff;
+
+  }
+
+  .cell-input.is-filled { border-color: #93c5fd; background: #fbfdff; }
+
+  .cell-input.status-cell { min-width: 128px; font-weight: 600; cursor: pointer; }
+
+  .cell-input.note-cell { min-width: 155px; font-weight: 600; cursor: pointer; }
+
+  .cell-input.generic-cell { min-width: 115px; border-style: dashed; border-color: #bfdbfe; }
+
+  .cell-input.val-ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+  .cell-input.val-bad { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+  .cell-input.val-missing { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+
+  .approved-banner {
+
+    padding: 13px 16px;
+
+    border-radius: var(--radius);
+
+    background: #ecfdf5;
+
+    border: 1px solid #86efac;
+
+    color: #065f46;
+
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+
+    font-size: 13.5px;
+
+  }
+
+ 
+
+  .confirm-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; white-space: nowrap; }
+
+  .confirm-wrap input { width: 16px; height: 16px; accent-color: var(--success); cursor: pointer; margin: 0; }
+
+  .row-del-btn {
+
+    border: 0; background: transparent; color: var(--muted);
+
+    cursor: pointer; padding: 4px; border-radius: 6px;
+
+  }
+
+  .row-del-btn:hover { background: var(--danger-bg); color: var(--danger); }
+
+ 
+
+  .table-foot {
+
+    padding: 9px 14px;
+
+    background: var(--surface-2);
+
+    border-top: 1px solid var(--border);
+
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+
+    font-size: 12px; color: var(--muted);
+
+  }
+
+ 
+
+  /* Review Panel */
+
+  .review-bar {
+
+    padding: 14px 16px;
+
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+
+  }
+
+  .review-bar .reason-input { flex: 1; min-width: 220px; }
+
+ 
+
+  /* ===== Modals ===== */
+
+  .modal-backdrop {
+
+    position: fixed; inset: 0; z-index: 100;
+
+    background: rgba(15, 23, 42, 0.4);
+
+    backdrop-filter: blur(3px);
+
+    display: grid; place-items: center;
+
+    padding: 18px;
+
+  }
+
+  .modal {
+
+    width: 100%; max-width: 660px; max-height: calc(100vh - 36px);
+
+    background: var(--surface);
+
+    border-radius: var(--radius-lg);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow-lg);
+
+    display: flex; flex-direction: column; overflow: hidden;
+
+  }
+
+  .modal-head {
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+
+    background: var(--surface-2);
+
+  }
+
+  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+  .modal-body { padding: 18px 20px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+
+  .modal-foot {
+
+    padding: 13px 20px;
+
+    border-top: 1px solid var(--border);
+
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+
+    background: var(--surface-2);
+
+  }
+
+ 
+
+  .col-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+
+    gap: 7px;
+
+    max-height: 230px;
+
+    overflow: auto;
+
+    padding: 10px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: var(--surface-2);
+
+  }
+
+  .col-chip {
+
+    display: flex; align-items: center; gap: 7px;
+
+    padding: 7px 9px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+  }
+
+  .col-chip input { accent-color: var(--primary); margin: 0; }
+
+  .col-chip b { color: var(--primary); font-size: 11px; flex: none; }
+
+  .col-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+ 
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+
+ 
+
+  /* Users View */
+
+  .users-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+  .users-table th, .users-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+
+  .users-table th { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; background: var(--surface-2); }
+
+ 
+
+  /* Toast */
+
+  .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+
+  .toast {
+
+    display: flex; align-items: center; gap: 9px;
+
+    padding: 11px 15px;
+
+    border-radius: 10px;
+
+    background: #1e293b; color: #fff;
+
+    font-size: 13px; font-weight: 500;
+
+    box-shadow: var(--shadow-lg);
+
+    cursor: pointer;
+
+    animation: slideIn 0.2s ease;
+
+    max-width: 360px;
+
+  }
+
+  .toast.ok { background: #065f46; }
+
+  .toast.err { background: #991b1b; }
+
+  .toast.warn { background: #92400e; }
+
+  @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+ 
+
+  /* Responsive */
+
+  @media (max-width: 1050px) {
+
+    .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  }
+
+  @media (max-width: 820px) {
+
+    .workspace { grid-template-columns: 1fr; padding: 12px; }
+
+    .sidebar { position: static; max-height: none; }
+
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .topbar { padding: 0 12px; gap: 8px; }
+
+    .hide-sm { display: none !important; }
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+ 
+
+<!-- ==================== AUTH SCREEN ==================== -->
+
+<div id="authScreen" class="auth-wrap">
+
+  <div class="auth-card">
+
+    <div class="brand">
+
+      <div class="brand-logo">
+
+        <svg class="svg-ico" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+
+      </div>
+
+      <div>
+
+        <div class="brand-name">Parts Flow</div>
+
+        <div class="brand-sub">Quản lý &amp; chỉnh sửa file Excel trực tiếp trên web</div>
+
+      </div>
+
+    </div>
+
+ 
+
+    <div class="tabs">
+
+      <button type="button" class="tab active" id="tabLogin" onclick="setAuthTab('in')">Đăng nhập</button>
+
+      <button type="button" class="tab" id="tabSignup" onclick="setAuthTab('up')">Đăng ký</button>
+
+    </div>
+
+ 
+
+    <form id="authForm" onsubmit="submitAuth(event)" style="display:flex;flex-direction:column;gap:12px">
+
+      <label class="field">Email
+
+        <input id="authEmail" class="input" type="email" placeholder="ten@congty.com" required>
+
+      </label>
+
+      <label class="field">
+
+        <span class="row" style="justify-content:space-between;width:100%">
+
+          <span>Mật khẩu (tối thiểu 6 ký tự)</span>
+
+          <button type="button" id="forgotPwBtn" style="border:0;background:none;color:var(--primary);font-size:11.5px;font-weight:600;cursor:pointer;padding:0" onclick="sendForgotPassword()">Quên mật khẩu?</button>
+
+        </span>
+
+        <input id="authPass" class="input" type="password" placeholder="••••••••" minlength="6" required>
+
+      </label>
+
+      <div id="authWarn" class="alert alert-warn hide"></div>
+
+      <div id="authMsg" class="alert hide"></div>
+
+      <button type="submit" class="btn" id="authSubmitBtn" style="padding:10px 14px;width:100%">Đăng nhập Supabase</button>
+
+    </form>
+
+ 
+
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+
+      <span id="connStatusText" class="muted" style="font-size:11.5px">Chưa kết nối Supabase</span>
+
+      <button type="button" class="btn btn-ghost btn-sm" onclick="openSettingsModal()">⚙ Cấu hình Supabase</button>
+
+    </div>
+
+ 
+
+    <div class="auth-divider">hoặc dùng ngay không cần tài khoản</div>
+
+ 
+
+    <button type="button" class="btn btn-soft" style="width:100%;padding:10px 14px" onclick="enterDemoMode()">
+
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+
+      Mở ngay trên trình duyệt (Lưu tại máy)
+
+    </button>
+
+    <p class="muted" style="font-size:11.5px;text-align:center;margin:8px 0 0">
+
+      Hỗ trợ tải lên file <b>.xlsx / .xls</b>, chỉnh sửa trực tiếp từng ô và xuất lại file Excel giữ nguyên định dạng.
+
+    </p>
+
+  </div>
+
+</div>
+
+ 
+
+<!-- ==================== MAIN APP ==================== -->
+
+<div id="appScreen" class="app hide">
+
+  <header class="topbar">
+
+    <div class="brand" style="cursor:pointer" onclick="showActiveOrWelcome()">
+
+      <div class="brand-logo">
+
+        <svg class="svg-ico" style="width:19px;height:19px" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+
+      </div>
+
+      <div class="hide-sm">
+
+        <div class="brand-name">Parts Flow</div>
+
+        <div class="brand-sub">Quản lý thu hồi &amp; Excel</div>
+
+      </div>
+
+    </div>
+
+ 
+
+    <span id="modePill" class="pill-mode pill-demo">Chế độ Offline</span>
+
+    <span id="saveState" class="save-indicator">Sẵn sàng</span>
+
+ 
+
+    <div class="spacer"></div>
+
+ 
+
+    <!-- Demo quick role switcher -->
+
+    <select id="demoRoleSwitch" class="select select-sm hide" title="Đổi vai trò xem thử" onchange="switchDemoRole(this.value)">
+
+      <option value="admin">Vai trò: Admin</option>
+
+      <option value="member">Vai trò: Nhân viên</option>
+
+    </select>
+
+ 
+
+    <span id="whoLabel" class="muted hide-sm" style="font-size:12px;font-weight:500"></span>
+
+ 
+
+    <button id="pwBtn" class="btn btn-ghost btn-sm hide" title="Đổi mật khẩu" onclick="openPasswordModal()">
+
+      <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+
+      <span class="hide-sm">Đổi mật khẩu</span>
+
+    </button>
+
+ 
+
+    <button id="usersBtn" class="btn btn-ghost btn-sm hide" onclick="openUsersView()">
+
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+
+      <span class="hide-sm">Tài khoản</span>
+
+    </button>
+
+ 
+
+    <button class="btn btn-ghost btn-sm btn-icon" title="Cấu hình Supabase" onclick="openSettingsModal()">
+
+      <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+
+    </button>
+
+ 
+
+    <button id="bellBtn" class="btn btn-ghost btn-sm btn-icon bell-btn" title="Thông báo" onclick="toggleNotifPanel()">
+
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+
+      <span id="bellBadge" class="bell-badge hide">0</span>
+
+    </button>
+
+ 
+
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Thoát</button>
+
+  </header>
+
+ 
+
+  <!-- Notifications Dropdown -->
+
+  <div id="notifPanel" class="notif-panel hide">
+
+    <div class="notif-head">
+
+      <b style="font-size:13px">Thông báo</b>
+
+      <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Đánh dấu đã đọc</button>
+
+    </div>
+
+    <div id="notifList" class="notif-list"></div>
+
+  </div>
+
+ 
+
+  <!-- Workspace -->
+
+  <div class="workspace">
+
+    <aside class="sidebar">
+
+      <div class="card side-card">
+
+        <div class="side-head">
+
+          <span class="side-title">Thư mục &amp; File</span>
+
+          <div class="side-actions">
+
+            <button id="newFolderBtn" class="btn btn-soft btn-sm" style="padding:5px 8px" title="Tạo thư mục mới" onclick="openFolderModal()">+ Thư mục</button>
+
+            <button id="uploadBtn" class="btn btn-sm" style="padding:5px 8px" onclick="triggerUpload(null)">+ Tải file</button>
+
+          </div>
+
+        </div>
+
+ 
+
+        <input id="fileInput" type="file" accept=".xlsx,.xls" multiple class="hide" onchange="handleFilesPicked(this.files, state.uploadTargetFolderId); this.value=''">
+
+ 
+
+        <div id="dropZone" class="drop-mini" onclick="triggerUpload(null)">
+
+          Kéo &amp; thả 1 hoặc nhiều file Excel
+
+          <small>Tự động lấy tên dạng <b>“Trạm …”</b></small>
+
+        </div>
+
+ 
+
+        <div id="fileList" class="folder-tree"></div>
+
+      </div>
+
+ 
+
+      <div class="card side-card" style="font-size:12px;color:var(--text-2);display:flex;flex-direction:column;gap:8px">
+
+        <div class="side-title">Thao tác nhanh</div>
+
+        <button id="sampleBtn" class="btn btn-soft btn-sm" style="width:100%;justify-content:flex-start" onclick="createSampleFile()">
+
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+
+          Tạo thư mục mẫu (3 Trạm)
+
+        </button>
+
+        <div class="muted" style="font-size:11.5px;line-height:1.45">
+
+          • Có thể kéo nhiều file thả thẳng vào một <b>Thư mục</b>.<br>
+
+          • Tên file tự động rút gọn còn <b>Trạm …</b> (vẫn sửa tay được).<br>
+
+          • Bật <b>Sửa tất cả cột</b> (Admin) để chỉnh mọi ô trên web.
+
+        </div>
+
+      </div>
+
+    </aside>
+
+ 
+
+    <main id="mainArea" class="main"></main>
+
+  </div>
+
+</div>
+
+ 
+
+<!-- ==================== DATALIST FOR STATUS SUGGESTIONS ==================== -->
+
+<datalist id="statusSuggestions">
+
+  <option value="Chưa xử lý"></option>
+
+  <option value="Đang kiểm tra"></option>
+
+  <option value="Đã thu hồi"></option>
+
+  <option value="Thiếu linh kiện"></option>
+
+  <option value="Hư hỏng"></option>
+
+  <option value="Chờ trả NCC"></option>
+
+  <option value="Hoàn thành"></option>
+
+</datalist>
+
+ 
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- File Upload / Config Modal -->
+
+<div id="configModal" class="modal-backdrop hide" onclick="if(event.target===this) closeConfigModal()">
+
+  <div class="modal">
+
+    <div class="modal-head">
+
+      <h3 id="configModalTitle">Thiết lập file Excel</h3>
+
+      <button class="btn btn-ghost btn-sm btn-icon" onclick="closeConfigModal()">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="form-grid" style="grid-template-columns:1.4fr 1fr">
+
+        <label class="field">Tên hiển thị (tự lấy “Trạm …”)
+
+          <div class="row" style="gap:6px;flex-wrap:nowrap">
+
+            <input id="cfgName" class="input" type="text" style="flex:1;min-width:0">
+
+            <button type="button" class="btn btn-soft btn-sm" title="Rút gọn lại theo mẫu Trạm ..." onclick="applyExtractToCfgName()">Lấy Trạm</button>
+
+          </div>
+
+          <span id="cfgOrigHint" class="orig-file-note"></span>
+
+        </label>
+
+        <label class="field">Lưu vào thư mục
+
+          <select id="cfgFolder" class="select"></select>
+
+        </label>
+
+      </div>
+
+      <div class="form-grid">
+
+        <label class="field">Sheet làm việc
+
+          <select id="cfgSheet" class="select" onchange="renderConfigCols()"></select>
+
+        </label>
+
+        <label class="field">Dòng tiêu đề (dữ liệu từ dòng 9)
+
+          <input id="cfgHeaderRow" class="input" type="number" min="1" value="8" onchange="renderConfigCols()">
+
+        </label>
+
+        <label class="field">Cột trạng thái (K)
+
+          <input id="cfgStatusCol" class="input" type="text" value="K" maxlength="3" style="text-transform:uppercase">
+
+        </label>
+
+        <label class="field">Cột ghi chú (L)
+
+          <input id="cfgNoteCol" class="input" type="text" value="L" maxlength="3" style="text-transform:uppercase">
+
+        </label>
+
+      </div>
+
+ 
+
+      <div>
+
+        <div class="row" style="justify-content:space-between;margin-bottom:7px">
+
+          <b style="font-size:12.5px;color:var(--text-2)">Chọn các cột hiển thị trên web</b>
+
+          <div class="row">
+
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAllCfgCols(true)">Chọn tất cả</button>
+
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAllCfgCols(false)">Bỏ chọn</button>
+
+          </div>
+
+        </div>
+
+        <div id="cfgColsGrid" class="col-grid"></div>
+
+        <div class="muted" style="font-size:11.5px;margin-top:6px">
+
+          Cột trạng thái và cột ghi chú luôn có thể chỉnh sửa ở khu vực xử lý. Các cột còn lại Admin có thể bật chế độ <b>Sửa tất cả cột</b> ngay trên bảng.
+
+        </div>
+
+      </div>
+
+ 
+
+      <div id="cfgPreview" class="alert alert-info"></div>
+
+    </div>
+
+    <div class="modal-foot">
+
+      <button type="button" class="btn btn-ghost" onclick="closeConfigModal()">Hủy</button>
+
+      <button type="button" class="btn" id="cfgSaveBtn" onclick="saveFileConfig()">Lưu &amp; Mở file</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+ 
+
+<!-- Batch Upload Modal (multiple files -> folder) -->
+
+<div id="batchModal" class="modal-backdrop hide" onclick="if(event.target===this) closeBatchModal()">
+
+  <div class="modal" style="max-width:780px">
+
+    <div class="modal-head">
+
+      <h3 id="batchModalTitle">Tải lên nhiều file vào thư mục</h3>
+
+      <button class="btn btn-ghost btn-sm btn-icon" onclick="closeBatchModal()">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="form-grid" style="grid-template-columns:1.4fr 1fr">
+
+        <label class="field">Chọn thư mục lưu các file
+
+          <select id="batchFolder" class="select"></select>
+
+          <div class="folder-inline-create">
+
+            <input id="batchNewFolderName" class="input input-sm" type="text" placeholder="Hoặc gõ tên thư mục mới..." style="flex:1">
+
+            <button type="button" class="btn btn-soft btn-sm" onclick="createFolderFromBatch()">+ Tạo</button>
+
+          </div>
+
+        </label>
+
+        <div class="form-grid" style="grid-template-columns:1fr 1fr">
+
+          <label class="field">Dòng tiêu đề (DL từ dòng 9)
+
+            <input id="batchHeaderRow" class="input input-sm" type="number" min="1" value="8" onchange="updateBatchPreviewMeta()">
+
+          </label>
+
+          <label class="field">Cột K / L
+
+            <div class="row" style="gap:4px;flex-wrap:nowrap">
+
+              <input id="batchStatusCol" class="input input-sm" type="text" value="K" maxlength="3" style="width:100%;text-transform:uppercase">
+
+              <input id="batchNoteCol" class="input input-sm" type="text" value="L" maxlength="3" style="width:100%;text-transform:uppercase">
+
+            </div>
+
+          </label>
+
+        </div>
+
+      </div>
+
+ 
+
+      <div>
+
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+
+          <b style="font-size:12.5px;color:var(--text-2)">Xem trước &amp; chỉnh tên hiển thị (“Trạm …”)</b>
+
+          <span class="muted" style="font-size:11.5px">Tên gốc vẫn được lưu để tra cứu</span>
+
+        </div>
+
+        <div class="batch-table-wrap">
+
+          <table class="batch-table">
+
+            <thead>
+
+              <tr>
+
+                <th style="width:36px">#</th>
+
+                <th>Tên file gốc</th>
+
+                <th>Tên hiển thị trên hệ thống</th>
+
+                <th style="width:120px">Sheet / Dòng</th>
+
+                <th style="width:96px">Trích xuất</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="batchTableBody"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+ 
+
+      <div id="batchColsNote" class="alert alert-info"></div>
+
+      <div id="batchProgress" class="alert alert-info hide"></div>
+
+    </div>
+
+    <div class="modal-foot">
+
+      <button type="button" class="btn btn-ghost" onclick="closeBatchModal()">Hủy</button>
+
+      <button type="button" class="btn" id="batchSaveBtn" onclick="saveBatchUpload()">Tải lên tất cả</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+ 
+
+<!-- Folder Create / Rename Modal -->
+
+<div id="folderModal" class="modal-backdrop hide" onclick="if(event.target===this) closeFolderModal()">
+
+  <div class="modal" style="max-width:440px">
+
+    <div class="modal-head">
+
+      <h3 id="folderModalTitle">Tạo thư mục mới</h3>
+
+      <button class="btn btn-ghost btn-sm btn-icon" onclick="closeFolderModal()">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <label class="field">Tên thư mục
+
+        <input id="folderNameInput" class="input" type="text" placeholder="Ví dụ: Đợt thu hồi Tháng 12/2026" onkeydown="if(event.key==='Enter') submitFolderModal()">
+
+      </label>
+
+      <div class="muted" style="font-size:12px">
+
+        Bạn có thể bỏ nhiều file Excel (các <b>Trạm</b>) vào cùng một thư mục để quản lý gọn gàng.
+
+      </div>
+
+    </div>
+
+    <div class="modal-foot">
+
+      <button type="button" class="btn btn-ghost" onclick="closeFolderModal()">Hủy</button>
+
+      <button type="button" class="btn" id="folderSaveBtn" onclick="submitFolderModal()">Lưu thư mục</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+ 
+
+<!-- Change Password Modal -->
+
+<div id="passwordModal" class="modal-backdrop hide" onclick="if(event.target===this && !state.forcePwReset) closePasswordModal()">
+
+  <div class="modal" style="max-width:440px">
+
+    <div class="modal-head">
+
+      <h3 id="pwModalTitle">Đổi mật khẩu</h3>
+
+      <button id="pwCloseBtn" class="btn btn-ghost btn-sm btn-icon" onclick="closePasswordModal()">✕</button>
+
+    </div>
+
+    <form onsubmit="submitPasswordChange(event)">
+
+      <div class="modal-body">
+
+        <div id="pwAccountInfo" class="alert alert-info"></div>
+
+        <label class="field">Mật khẩu mới (tối thiểu 6 ký tự)
+
+          <div class="row" style="gap:6px;flex-wrap:nowrap">
+
+            <input id="pwNew" class="input" type="password" minlength="6" placeholder="Nhập mật khẩu mới..." style="flex:1;min-width:0" required>
+
+            <button type="button" class="btn btn-ghost btn-sm" onclick="togglePwVisibility('pwNew', this)">Hiện</button>
+
+          </div>
+
+        </label>
+
+        <label class="field">Nhập lại mật khẩu mới
+
+          <div class="row" style="gap:6px;flex-wrap:nowrap">
+
+            <input id="pwConfirm" class="input" type="password" minlength="6" placeholder="Gõ lại mật khẩu mới..." style="flex:1;min-width:0" required>
+
+            <button type="button" class="btn btn-ghost btn-sm" onclick="togglePwVisibility('pwConfirm', this)">Hiện</button>
+
+          </div>
+
+        </label>
+
+        <div id="pwMsg" class="alert hide"></div>
+
+      </div>
+
+      <div class="modal-foot">
+
+        <button type="button" id="pwCancelBtn" class="btn btn-ghost" onclick="closePasswordModal()">Hủy</button>
+
+        <button type="submit" class="btn" id="pwSaveBtn">Lưu mật khẩu mới</button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+ 
+
+<!-- Supabase Settings Modal -->
+
+<div id="settingsModal" class="modal-backdrop hide" onclick="if(event.target===this) closeSettingsModal()">
+
+  <div class="modal" style="max-width:540px">
+
+    <div class="modal-head">
+
+      <h3>Cấu hình kết nối Supabase</h3>
+
+      <button class="btn btn-ghost btn-sm btn-icon" onclick="closeSettingsModal()">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="alert alert-info">
+
+        Kết nối Supabase để lưu trữ chung trên đám mây, phân quyền <b>Admin / Nhân viên</b> và nhận thông báo thời gian thực. Cấu hình được lưu trong trình duyệt của bạn.
+
+      </div>
+
+      <label class="field">Supabase Project URL
+
+        <input id="setSbUrl" class="input" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co">
+
+      </label>
+
+      <label class="field">Supabase Anon Public Key
+
+        <textarea id="setSbKey" class="textarea" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+
+      </label>
+
+      <div id="setSbCheck" class="alert hide"></div>
+
+      <div class="muted" style="font-size:11.5px;line-height:1.5">
+
+        Lấy tại: Supabase Dashboard → <b>Project Settings</b> → <b>API</b>.<br>
+
+        Chạy file <code>supabase/schema.sql</code> trong <b>SQL Editor</b> trước khi dùng lần đầu.
+
+      </div>
+
+    </div>
+
+    <div class="modal-foot">
+
+      <button type="button" class="btn btn-danger btn-sm" style="margin-right:auto" onclick="clearSupabaseConfig()">Xóa cấu hình</button>
+
+      <button type="button" class="btn btn-ghost" onclick="closeSettingsModal()">Đóng</button>
+
+      <button type="button" class="btn btn-soft" onclick="testSupabaseConfig()">Kiểm tra</button>
+
+      <button type="button" class="btn" onclick="saveSupabaseConfig()">Lưu cấu hình</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+ 
+
+<!-- Toast Container -->
+
+<div id="toastWrap" class="toast-wrap"></div>
+
+ 
+
+<!-- ==================== CDN LIBRARIES ==================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+ 
+
+<script>
+
+/* =====================================================================
+
+   CONSTANTS & HELPERS
+
+===================================================================== */
+
+const STORAGE_KEYS = {
+
+  SB_CFG: 'pf_supabase_cfg_v1',
+
+  DEMO_META: 'pf_demo_meta_v1',
+
+  DEMO_FOLDERS: 'pf_demo_folders_v1',
+
+  DEMO_ROLE: 'pf_demo_role_v1',
+
+  DENSITY: 'pf_density_v1',
+
+  NOTES: 'pf_demo_notes_v1'
+
+};
+
+ 
+
+/**
+
+ * Tách tên hiển thị theo mẫu "Trạm ..." từ tên file gốc.
+
+ * Hỗ trợ cả có dấu ("Trạm") và không dấu ("Tram").
+
+ */
+
+function extractStationName(fileName) {
+
+  const rawBase = String(fileName || '').replace(/\.(xlsx|xls)$/i, '').trim();
+
+  if (!rawBase) return { name: 'File chưa đặt tên', matched: false };
+
+ 
+
+  const m = rawBase.match(/(?:^|[\s_\-–—(\[:])(tr[aạ]m)(?=[\s_\-–—:0-9]|$)(.*)$/i);
+
+  if (!m) return { name: rawBase, matched: false };
+
+ 
+
+  let rest = (m[2] || '')
+
+    .replace(/^[\s_\-–—:]+/, '')
+
+    .replace(/_/g, ' ')
+
+    .split(/\s*(?:[–—(]|-\s+|\[\s*)/)[0]
+
+    .replace(/[\s\-]\d{4}(?:[\-/.]?\d{2}){1,2}\b.*$/, '')
+
+    .replace(/\s+\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?\b.*$/, '')
+
+    .replace(/[\s\-]+(?:t\d{1,2}|tháng\s*\d{1,2}|template|final|copy|v\d+|rev\d+|da\s*cap\s*nhat|đã\s*cập\s*nhật)\b.*$/i, '')
+
+    .replace(/[\s\-–—,.;:]+$/, '')
+
+    .trim();
+
+ 
+
+  return { name: rest ? `Trạm ${rest}` : 'Trạm', matched: true };
+
+}
+
+ 
+
+const FILE_STATE_LABEL = {
+
+  draft: 'Nháp',
+
+  submitted: 'Chờ duyệt',
+
+  changes_requested: 'Cần sửa',
+
+  approved: 'Đã duyệt'
+
+};
+
+ 
+
+// Danh sách lựa chọn chuẩn cho cột K (Status) và cột L (Note)
+
+const STATUS_OPTIONS = ['Tốt', 'Hư'];
+
+const NOTE_OPTIONS = ['OK', 'Không Có Hàng'];
+
+ 
+
+function valueToneClass(val) {
+
+  const v = String(val || '').trim();
+
+  if (v === 'Tốt' || v === 'OK') return 'val-ok';
+
+  if (v === 'Hư') return 'val-bad';
+
+  if (v === 'Không Có Hàng') return 'val-missing';
+
+  return '';
+
+}
+
+ 
+
+function buildSelectOptionsHtml(options, currentVal, placeholder = '--Select--') {
+
+  const cur = String(currentVal ?? '');
+
+  let html = `<option value="" ${cur === '' ? 'selected' : ''}>${esc(placeholder)}</option>`;
+
+  options.forEach(opt => {
+
+    html += `<option value="${esc(opt)}" ${cur === opt ? 'selected' : ''}>${esc(opt)}</option>`;
+
+  });
+
+  // Giữ lại giá trị cũ nếu trong file Excel gốc có nội dung khác
+
+  if (cur !== '' && !options.includes(cur)) {
+
+    html += `<option value="${esc(cur)}" selected>${esc(cur)}</option>`;
+
+  }
+
+  return html;
+
+}
+
+ 
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+ 
+
+function colNum(letters) {
+
+  const clean = String(letters || '').toUpperCase().replace(/[^A-Z]/g, '');
+
+  if (!clean) return 1;
+
+  return clean.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+
+}
+
+ 
+
+function colLet(num) {
+
+  let n = num, s = '';
+
+  while (n > 0) {
+
+    s = String.fromCharCode(65 + (n - 1) % 26) + s;
+
+    n = Math.floor((n - 1) / 26);
+
+  }
+
+  return s;
+
+}
+
+ 
+
+function formatDateTime(iso) {
+
+  try { return new Date(iso).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); }
+
+  catch { return ''; }
+
+}
+
+ 
+
+function decodeJwtRef(jwt) {
+
+  try {
+
+    const parts = String(jwt || '').split('.');
+
+    if (parts.length !== 3) return null;
+
+    const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+
+    const json = JSON.parse(atob(b64));
+
+    return json.ref || null;
+
+  } catch { return null; }
+
+}
+
+ 
+
+function extractUrlRef(url) {
+
+  try {
+
+    const m = new URL(url).hostname.match(/^([a-z0-9-]+)\.supabase\.co$/i);
+
+    return m ? m[1] : null;
+
+  } catch { return null; }
+
+}
+
+ 
+
+function validateSbConfig(url, key) {
+
+  if (!url || !key) return { ok: false, msg: 'Vui lòng nhập đầy đủ URL và Anon Key.' };
+
+  const urlRef = extractUrlRef(url);
+
+  const keyRef = decodeJwtRef(key);
+
+  if (urlRef && keyRef && urlRef.toLowerCase() !== keyRef.toLowerCase()) {
+
+    return {
+
+      ok: false,
+
+      msg: `URL và Anon Key không khớp nhau! URL trỏ tới "${urlRef}" nhưng Key thuộc về project "${keyRef}".`
+
+    };
+
+  }
+
+  return { ok: true, urlRef, keyRef };
+
+}
+
+ 
+
+function toast(msg, type = 'info') {
+
+  const el = document.createElement('div');
+
+  el.className = `toast ${type}`;
+
+  el.textContent = msg;
+
+  el.onclick = () => el.remove();
+
+  $('toastWrap').appendChild(el);
+
+  setTimeout(() => el.remove(), 3800);
+
+}
+
+ 
+
+function setSaveState(mode, text) {
+
+  const el = $('saveState');
+
+  el.className = 'save-indicator ' + (mode || '');
+
+  el.textContent = text;
+
+}
+
+ 
+
+/* =====================================================================
+
+   INDEXEDDB FOR OFFLINE EXCEL BUFFERS
+
+===================================================================== */
+
+const IDB_NAME = 'partsflow_files_db';
+
+const IDB_STORE = 'buffers';
+
+ 
+
+function idbOpen() {
+
+  return new Promise((resolve, reject) => {
+
+    const req = indexedDB.open(IDB_NAME, 1);
+
+    req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+
+    req.onsuccess = () => resolve(req.result);
+
+    req.onerror = () => reject(req.error);
+
+  });
+
+}
+
+async function idbPut(key, arrayBuffer) {
+
+  try {
+
+    const db = await idbOpen();
+
+    return new Promise((res, rej) => {
+
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+
+      tx.objectStore(IDB_STORE).put(arrayBuffer, key);
+
+      tx.oncomplete = () => res(true);
+
+      tx.onerror = () => rej(tx.error);
+
+    });
+
+  } catch (e) { console.warn('IDB put failed:', e); }
+
+}
+
+async function idbGet(key) {
+
+  try {
+
+    const db = await idbOpen();
+
+    return new Promise((res, rej) => {
+
+      const tx = db.transaction(IDB_STORE, 'readonly');
+
+      const req = tx.objectStore(IDB_STORE).get(key);
+
+      req.onsuccess = () => res(req.result || null);
+
+      req.onerror = () => rej(req.error);
+
+    });
+
+  } catch { return null; }
+
+}
+
+async function idbDel(key) {
+
+  try {
+
+    const db = await idbOpen();
+
+    return new Promise((res, rej) => {
+
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+
+      tx.objectStore(IDB_STORE).delete(key);
+
+      tx.oncomplete = () => res(true);
+
+      tx.onerror = () => rej(tx.error);
+
+    });
+
+  } catch {}
+
+}
+
+ 
+
+/* =====================================================================
+
+   APPLICATION STATE
+
+===================================================================== */
+
+const state = {
+
+  mode: 'demo',            // 'demo' | 'cloud'
+
+  authTab: 'in',
+
+  sb: null,
+
+  sbAdminHelper: null,     // client phụ để Admin tạo user không bị đăng xuất
+
+  me: null,                // { id, email, role }
+
+  files: [],
+
+  folders: [],
+
+  expandedFolders: new Set(),
+
+  curFolderId: null,
+
+  folderSchemaOk: true,
+
+  folderEditId: null,
+
+  uploadTargetFolderId: null,
+
+  pendingBatch: null,
+
+  curFile: null,
+
+  view: 'file',            // 'file' | 'folder' | 'users'
+
+  wb: null,                // ExcelJS Workbook đang mở
+
+  rawBuf: null,            // ArrayBuffer gốc
+
+  headers: {},             // { colLetter: headerText }
+
+  rows: [],                // [{ excelRow, cells: {A:..}, statusVal, noteVal, confirmed, assigned, overrides: {}, dirty }]
+
+  selectedRows: new Set(),
+
+  search: '',
+
+  filter: 'all',           // 'all' | 'filled' | 'empty' | 'confirmed' | 'unconfirmed' | 'assigned'
+
+  editAllCols: false,
+
+  density: localStorage.getItem(STORAGE_KEYS.DENSITY) || 'comfortable',
+
+  fullscreen: false,
+
+  notifications: [],
+
+  saveTimers: {},
+
+  pendingConfig: null,     // { isEdit, wb, buf, fileName, ext }
+
+  notifChannel: null
+
+};
+
+ 
+
+const isAdmin = () => state.me?.role === 'admin';
+
+const isFileLocked = () => {
+
+  if (!state.curFile) return true;
+
+  if (isAdmin()) return false;
+
+  return !['draft', 'changes_requested'].includes(state.curFile.state);
+
+};
+
+ 
+
+/* =====================================================================
+
+   SUPABASE INIT & AUTH
+
+===================================================================== */
+
+function getSavedSbConfig() {
+
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SB_CFG) || 'null'); }
+
+  catch { return null; }
+
+}
+
+ 
+
+function initSupabaseClient() {
+
+  const cfg = getSavedSbConfig();
+
+  if (!cfg?.url || !cfg?.key || !window.supabase) {
+
+    state.sb = null;
+
+    state.sbAdminHelper = null;
+
+    updateAuthConnBanner();
+
+    return false;
+
+  }
+
+  const check = validateSbConfig(cfg.url, cfg.key);
+
+  if (!check.ok) {
+
+    state.sb = null;
+
+    state.sbAdminHelper = null;
+
+    updateAuthConnBanner(check.msg);
+
+    return false;
+
+  }
+
+  state.sb = window.supabase.createClient(cfg.url, cfg.key);
+
+  state.sbAdminHelper = window.supabase.createClient(cfg.url, cfg.key, {
+
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+
+  });
+
+  updateAuthConnBanner();
+
+  return true;
+
+}
+
+ 
+
+function updateAuthConnBanner(errMsg) {
+
+  const cfg = getSavedSbConfig();
+
+  const statusEl = $('connStatusText');
+
+  const warnEl = $('authWarn');
+
+  if (errMsg) {
+
+    statusEl.textContent = 'Cấu hình Supabase lỗi';
+
+    warnEl.textContent = errMsg;
+
+    warnEl.classList.remove('hide');
+
+  } else if (cfg?.url && cfg?.key) {
+
+    const ref = extractUrlRef(cfg.url) || 'custom';
+
+    statusEl.textContent = `Đã cấu hình Supabase (${ref})`;
+
+    warnEl.classList.add('hide');
+
+  } else {
+
+    statusEl.textContent = 'Chưa cấu hình Supabase';
+
+    warnEl.classList.add('hide');
+
+  }
+
+}
+
+ 
+
+function setAuthTab(tab) {
+
+  state.authTab = tab;
+
+  $('tabLogin').classList.toggle('active', tab === 'in');
+
+  $('tabSignup').classList.toggle('active', tab === 'up');
+
+  $('authSubmitBtn').textContent = tab === 'in' ? 'Đăng nhập Supabase' : 'Tạo tài khoản mới';
+
+  $('forgotPwBtn')?.classList.toggle('hide', tab !== 'in');
+
+  $('authMsg').classList.add('hide');
+
+}
+
+ 
+
+function getRecoveryRedirectUrl() {
+
+  return /^https?:$/i.test(window.location.protocol)
+
+    ? window.location.origin + window.location.pathname
+
+    : undefined;
+
+}
+
+ 
+
+async function sendForgotPassword() {
+
+  if (!state.sb) {
+
+    openSettingsModal();
+
+    toast('Hãy cấu hình Supabase trước khi dùng Quên mật khẩu.', 'warn');
+
+    return;
+
+  }
+
+  const email = $('authEmail').value.trim();
+
+  const msgEl = $('authMsg');
+
+  if (!email) {
+
+    msgEl.className = 'alert alert-warn';
+
+    msgEl.textContent = 'Nhập Email tài khoản của bạn vào ô Email phía trên rồi bấm "Quên mật khẩu?".';
+
+    msgEl.classList.remove('hide');
+
+    $('authEmail').focus();
+
+    return;
+
+  }
+
+  const redirectTo = getRecoveryRedirectUrl();
+
+  const opts = redirectTo ? { redirectTo } : undefined;
+
+  const { error } = await state.sb.auth.resetPasswordForEmail(email, opts);
+
+  if (error) {
+
+    msgEl.className = 'alert alert-danger';
+
+    msgEl.textContent = 'Lỗi gửi email: ' + error.message;
+
+  } else {
+
+    msgEl.className = 'alert alert-success';
+
+    msgEl.textContent = `Đã gửi link đặt lại mật khẩu tới ${email}. Hãy kiểm tra hộp thư (cả mục Spam).`;
+
+  }
+
+  msgEl.classList.remove('hide');
+
+}
+
+ 
+
+/* =====================================================================
+
+   CHANGE PASSWORD (SELF + RECOVERY LINK)
+
+===================================================================== */
+
+function openPasswordModal(isRecovery = false) {
+
+  if (state.mode !== 'cloud' || !state.sb) {
+
+    toast('Chức năng đổi mật khẩu chỉ dùng khi đăng nhập Supabase.', 'warn');
+
+    return;
+
+  }
+
+  state.forcePwReset = Boolean(isRecovery);
+
+  $('pwModalTitle').textContent = isRecovery ? 'Đặt mật khẩu mới' : 'Đổi mật khẩu tài khoản';
+
+  $('pwAccountInfo').innerHTML = isRecovery
+
+    ? `Bạn đã xác nhận qua email. Hãy nhập mật khẩu mới cho tài khoản <b>${esc(state.me?.email || '')}</b>.`
+
+    : `Đang đổi mật khẩu cho tài khoản: <b>${esc(state.me?.email || '')}</b>`;
+
+  $('pwNew').value = '';
+
+  $('pwConfirm').value = '';
+
+  $('pwNew').type = 'password';
+
+  $('pwConfirm').type = 'password';
+
+  $('pwMsg').classList.add('hide');
+
+  $('pwCancelBtn').classList.toggle('hide', state.forcePwReset);
+
+  $('pwCloseBtn').classList.toggle('hide', state.forcePwReset);
+
+  $('passwordModal').classList.remove('hide');
+
+  setTimeout(() => $('pwNew').focus(), 60);
+
+}
+
+ 
+
+function closePasswordModal() {
+
+  $('passwordModal').classList.add('hide');
+
+  state.forcePwReset = false;
+
+}
+
+ 
+
+function togglePwVisibility(inputId, btn) {
+
+  const inp = $(inputId);
+
+  if (!inp) return;
+
+  const show = inp.type === 'password';
+
+  inp.type = show ? 'text' : 'password';
+
+  if (btn) btn.textContent = show ? 'Ẩn' : 'Hiện';
+
+}
+
+ 
+
+async function submitPasswordChange(e) {
+
+  e.preventDefault();
+
+  const pw1 = $('pwNew').value;
+
+  const pw2 = $('pwConfirm').value;
+
+  const msg = $('pwMsg');
+
+  msg.classList.add('hide');
+
+ 
+
+  if (pw1.length < 6) {
+
+    msg.className = 'alert alert-warn';
+
+    msg.textContent = 'Mật khẩu mới phải có ít nhất 6 ký tự.';
+
+    msg.classList.remove('hide');
+
+    return;
+
+  }
+
+  if (pw1 !== pw2) {
+
+    msg.className = 'alert alert-warn';
+
+    msg.textContent = 'Hai lần nhập mật khẩu chưa khớp nhau.';
+
+    msg.classList.remove('hide');
+
+    return;
+
+  }
+
+ 
+
+  const btn = $('pwSaveBtn');
+
+  btn.disabled = true;
+
+  btn.textContent = 'Đang lưu...';
+
+  try {
+
+    const { error } = await state.sb.auth.updateUser({ password: pw1 });
+
+    if (error) throw error;
+
+    state.forcePwReset = false;
+
+    closePasswordModal();
+
+    toast('✓ Đã đổi mật khẩu thành công!', 'ok');
+
+    // Clean recovery hash from URL if present
+
+    if (window.location.hash && /type=recovery/i.test(window.location.hash)) {
+
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+
+    }
+
+  } catch (err) {
+
+    msg.className = 'alert alert-danger';
+
+    msg.textContent = 'Không thể đổi mật khẩu: ' + (err.message || err);
+
+    msg.classList.remove('hide');
+
+  } finally {
+
+    btn.disabled = false;
+
+    btn.textContent = 'Lưu mật khẩu mới';
+
+  }
+
+}
+
+ 
+
+async function submitAuth(e) {
+
+  e.preventDefault();
+
+  if (!state.sb) {
+
+    openSettingsModal();
+
+    toast('Hãy cấu hình URL và Anon Key Supabase trước khi đăng nhập.', 'warn');
+
+    return;
+
+  }
+
+  const email = $('authEmail').value.trim();
+
+  const password = $('authPass').value;
+
+  const msgEl = $('authMsg');
+
+  msgEl.classList.add('hide');
+
+ 
+
+  const btn = $('authSubmitBtn');
+
+  btn.disabled = true;
+
+  try {
+
+    const res = state.authTab === 'in'
+
+      ? await state.sb.auth.signInWithPassword({ email, password })
+
+      : await state.sb.auth.signUp({ email, password });
+
+ 
+
+    if (res.error) {
+
+      msgEl.className = 'alert alert-danger';
+
+      msgEl.textContent = res.error.message;
+
+      msgEl.classList.remove('hide');
+
+      return;
+
+    }
+
+    if (state.authTab === 'up' && !res.data.session) {
+
+      msgEl.className = 'alert alert-success';
+
+      msgEl.textContent = 'Đã đăng ký! Hãy kiểm tra email xác nhận (hoặc tắt Confirm email trong Supabase).';
+
+      msgEl.classList.remove('hide');
+
+      return;
+
+    }
+
+    await enterCloudMode();
+
+  } catch (err) {
+
+    msgEl.className = 'alert alert-danger';
+
+    msgEl.textContent = 'Không thể kết nối: ' + (err.message || err);
+
+    msgEl.classList.remove('hide');
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+}
+
+ 
+
+async function enterCloudMode() {
+
+  const { data: { user } } = await state.sb.auth.getUser();
+
+  if (!user) return;
+
+  let { data: profile } = await state.sb.from('profiles').select('*').eq('id', user.id).single();
+
+  if (!profile) {
+
+    profile = { id: user.id, email: user.email, role: 'member' };
+
+  }
+
+  state.mode = 'cloud';
+
+  state.me = profile;
+
+  showAppShell();
+
+  await loadFiles();
+
+  await loadNotifications();
+
+ 
+
+  if (state.notifChannel) state.sb.removeChannel(state.notifChannel);
+
+  state.notifChannel = state.sb.channel('pf-notes')
+
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications' }, loadNotifications)
+
+    .subscribe();
+
+ 
+
+  if (state.files.length) await openFile(state.files[0].id);
+
+  else renderWelcome();
+
+}
+
+ 
+
+async function enterDemoMode() {
+
+  state.mode = 'demo';
+
+  const savedRole = localStorage.getItem(STORAGE_KEYS.DEMO_ROLE) || 'admin';
+
+  state.me = { id: 'demo-user', email: 'demo@local', role: savedRole };
+
+  showAppShell();
+
+  await loadFiles();
+
+  await loadNotifications();
+
+  if (state.files.length) await openFile(state.files[0].id);
+
+  else renderWelcome();
+
+}
+
+ 
+
+function showAppShell() {
+
+  $('authScreen').classList.add('hide');
+
+  $('appScreen').classList.remove('hide');
+
+  const pill = $('modePill');
+
+  if (state.mode === 'cloud') {
+
+    pill.className = 'pill-mode pill-cloud';
+
+    pill.textContent = '● Online · Supabase';
+
+    $('demoRoleSwitch').classList.add('hide');
+
+    $('sampleBtn').classList.add('hide');
+
+  } else {
+
+    pill.className = 'pill-mode pill-demo';
+
+    pill.textContent = '● Offline · Lưu tại máy';
+
+    $('demoRoleSwitch').classList.remove('hide');
+
+    $('demoRoleSwitch').value = state.me.role;
+
+    $('sampleBtn').classList.remove('hide');
+
+  }
+
+  refreshRoleUI();
+
+}
+
+ 
+
+function refreshRoleUI() {
+
+  const roleLabel = isAdmin() ? 'Admin' : 'Nhân viên';
+
+  $('whoLabel').textContent = state.mode === 'cloud' ? `${state.me.email} (${roleLabel})` : `Chế độ thử (${roleLabel})`;
+
+  $('usersBtn').classList.toggle('hide', !(state.mode === 'cloud' && isAdmin()));
+
+  $('pwBtn').classList.toggle('hide', state.mode !== 'cloud');
+
+  $('uploadBtn').classList.toggle('hide', !isAdmin());
+
+  $('newFolderBtn').classList.toggle('hide', !isAdmin());
+
+  $('dropZone').classList.toggle('hide', !isAdmin());
+
+}
+
+ 
+
+function switchDemoRole(role) {
+
+  state.me.role = role;
+
+  localStorage.setItem(STORAGE_KEYS.DEMO_ROLE, role);
+
+  if (!isAdmin()) state.editAllCols = false;
+
+  refreshRoleUI();
+
+  renderFileList();
+
+  loadNotifications();
+
+  if (state.view === 'file' && state.curFile) renderFileWorkspace();
+
+  else if (state.view === 'folder') openFolderOverview(state.curFolderId);
+
+  toast(`Đã chuyển sang góc nhìn ${isAdmin() ? 'Admin' : 'Nhân viên'}`, 'ok');
+
+}
+
+ 
+
+async function logout() {
+
+  flushAllSaves();
+
+  if (state.mode === 'cloud' && state.sb) {
+
+    await state.sb.auth.signOut();
+
+  }
+
+  state.curFile = null;
+
+  state.wb = null;
+
+  state.rows = [];
+
+  state.selectedRows.clear();
+
+  $('notifPanel').classList.add('hide');
+
+  $('appScreen').classList.add('hide');
+
+  $('authScreen').classList.remove('hide');
+
+}
+
+ 
+
+/* =====================================================================
+
+   SUPABASE SETTINGS MODAL
+
+===================================================================== */
+
+function openSettingsModal() {
+
+  const cfg = getSavedSbConfig() || { url: '', key: '' };
+
+  $('setSbUrl').value = cfg.url || '';
+
+  $('setSbKey').value = cfg.key || '';
+
+  $('setSbCheck').classList.add('hide');
+
+  $('settingsModal').classList.remove('hide');
+
+}
+
+function closeSettingsModal() { $('settingsModal').classList.add('hide'); }
+
+ 
+
+async function testSupabaseConfig() {
+
+  const url = $('setSbUrl').value.trim().replace(/\/+$/, '');
+
+  const key = $('setSbKey').value.trim();
+
+  const box = $('setSbCheck');
+
+  const v = validateSbConfig(url, key);
+
+  if (!v.ok) {
+
+    box.className = 'alert alert-danger';
+
+    box.textContent = v.msg;
+
+    box.classList.remove('hide');
+
+    return;
+
+  }
+
+  box.className = 'alert alert-info';
+
+  box.textContent = 'Đang kiểm tra kết nối...';
+
+  box.classList.remove('hide');
+
+  try {
+
+    const tmp = window.supabase.createClient(url, key);
+
+    const { error } = await tmp.from('files').select('id').limit(1);
+
+    if (error && !/permission|policy|jwt/i.test(error.message)) {
+
+      box.className = 'alert alert-warn';
+
+      box.textContent = 'Kết nối tới server thành công nhưng bảng "files" có lỗi: ' + error.message;
+
+    } else {
+
+      box.className = 'alert alert-success';
+
+      box.textContent = `✓ Kết nối thành công tới project "${v.urlRef || url}"!`;
+
+    }
+
+  } catch (err) {
+
+    box.className = 'alert alert-danger';
+
+    box.textContent = 'Không thể kết nối: ' + (err.message || err);
+
+  }
+
+}
+
+ 
+
+function saveSupabaseConfig() {
+
+  const url = $('setSbUrl').value.trim().replace(/\/+$/, '');
+
+  const key = $('setSbKey').value.trim();
+
+  const v = validateSbConfig(url, key);
+
+  const box = $('setSbCheck');
+
+  if (!v.ok) {
+
+    box.className = 'alert alert-danger';
+
+    box.textContent = v.msg;
+
+    box.classList.remove('hide');
+
+    return;
+
+  }
+
+  localStorage.setItem(STORAGE_KEYS.SB_CFG, JSON.stringify({ url, key }));
+
+  initSupabaseClient();
+
+  closeSettingsModal();
+
+  toast('Đã lưu cấu hình Supabase!', 'ok');
+
+}
+
+ 
+
+function clearSupabaseConfig() {
+
+  localStorage.removeItem(STORAGE_KEYS.SB_CFG);
+
+  initSupabaseClient();
+
+  closeSettingsModal();
+
+  toast('Đã xóa cấu hình Supabase.');
+
+}
+
+ 
+
+/* =====================================================================
+
+   DEMO LOCAL PERSISTENCE
+
+===================================================================== */
+
+function getDemoMeta() {
+
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_META) || '[]'); }
+
+  catch { return []; }
+
+}
+
+function saveDemoMeta(list) {
+
+  localStorage.setItem(STORAGE_KEYS.DEMO_META, JSON.stringify(list));
+
+}
+
+function getDemoFolders() {
+
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_FOLDERS) || '[]'); }
+
+  catch { return []; }
+
+}
+
+function saveDemoFolders(list) {
+
+  localStorage.setItem(STORAGE_KEYS.DEMO_FOLDERS, JSON.stringify(list));
+
+}
+
+function getDemoEntriesKey(fileId) { return `pf_demo_entries_${fileId}`; }
+
+function getDemoEntries(fileId) {
+
+  try { return JSON.parse(localStorage.getItem(getDemoEntriesKey(fileId)) || '{}'); }
+
+  catch { return {}; }
+
+}
+
+function saveDemoEntries(fileId, map) {
+
+  localStorage.setItem(getDemoEntriesKey(fileId), JSON.stringify(map));
+
+}
+
+ 
+
+/* =====================================================================
+
+   NOTIFICATIONS
+
+===================================================================== */
+
+async function loadNotifications() {
+
+  if (!state.me) return;
+
+  let items = [];
+
+  if (state.mode === 'cloud') {
+
+    const { data } = await state.sb.from('notifications')
+
+      .select('*')
+
+      .eq('to_role', state.me.role)
+
+      .order('at', { ascending: false })
+
+      .limit(25);
+
+    items = data || [];
+
+  } else {
+
+    try {
+
+      const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES) || '[]');
+
+      items = all.filter(n => n.to_role === state.me.role).slice(0, 25);
+
+    } catch { items = []; }
+
+  }
+
+  state.notifications = items;
+
+  const unread = items.filter(n => !n.read).length;
+
+  const badge = $('bellBadge');
+
+  badge.textContent = unread > 99 ? '99+' : unread;
+
+  badge.classList.toggle('hide', unread === 0);
+
+ 
+
+  $('notifList').innerHTML = items.length
+
+    ? items.map(n => `
+
+      <div class="notif-item ${n.read ? '' : 'unread'}">
+
+        <div>${esc(n.message)}</div>
+
+        <time>${formatDateTime(n.at)}</time>
+
+      </div>`).join('')
+
+    : '<div class="notif-item muted" style="text-align:center;padding:24px">Chưa có thông báo nào.</div>';
+
+}
+
+ 
+
+async function addNotification(toRole, message, fileId = null) {
+
+  if (state.mode === 'cloud') {
+
+    await state.sb.from('notifications').insert({ to_role: toRole, message, file_id: fileId });
+
+  } else {
+
+    const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES) || '[]');
+
+    all.unshift({ id: Date.now() + Math.random(), to_role: toRole, message, file_id: fileId, read: false, at: new Date().toISOString() });
+
+    localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(all.slice(0, 50)));
+
+  }
+
+  await loadNotifications();
+
+}
+
+ 
+
+async function markAllRead() {
+
+  if (state.mode === 'cloud') {
+
+    await state.sb.from('notifications').update({ read: true }).eq('to_role', state.me.role);
+
+  } else {
+
+    const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES) || '[]');
+
+    all.forEach(n => { if (n.to_role === state.me.role) n.read = true; });
+
+    localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(all));
+
+  }
+
+  await loadNotifications();
+
+}
+
+ 
+
+function toggleNotifPanel() {
+
+  $('notifPanel').classList.toggle('hide');
+
+}
+
+document.addEventListener('click', e => {
+
+  const panel = $('notifPanel');
+
+  const bell = $('bellBtn');
+
+  if (!panel.classList.contains('hide') && !panel.contains(e.target) && !bell.contains(e.target)) {
+
+    panel.classList.add('hide');
+
+  }
+
+});
+
+ 
+
+/* =====================================================================
+
+   FOLDERS & FILES LIST
+
+===================================================================== */
+
+async function loadFiles() {
+
+  if (state.mode === 'cloud') {
+
+    const [folderRes, fileRes] = await Promise.all([
+
+      state.sb.from('folders').select('*').order('created_at', { ascending: false }),
+
+      state.sb.from('files').select('*').order('created_at', { ascending: false })
+
+    ]);
+
+    if (folderRes.error) {
+
+      state.folderSchemaOk = false;
+
+      state.folders = [];
+
+    } else {
+
+      state.folderSchemaOk = true;
+
+      state.folders = folderRes.data || [];
+
+    }
+
+    if (fileRes.error) toast('Lỗi tải danh sách file: ' + fileRes.error.message, 'err');
+
+    state.files = fileRes.data || [];
+
+  } else {
+
+    state.folderSchemaOk = true;
+
+    state.folders = getDemoFolders();
+
+    state.files = getDemoMeta();
+
+  }
+
+ 
+
+  // Auto-expand folders on first load so user sees files immediately
+
+  if (!state.expandedFolders.size) {
+
+    state.folders.forEach(fd => state.expandedFolders.add(String(fd.id)));
+
+    state.expandedFolders.add('__ungrouped__');
+
+  }
+
+  renderFileList();
+
+}
+
+ 
+
+function folderOptionsHtml(selectedId = null) {
+
+  const sel = selectedId == null || selectedId === '' ? '' : String(selectedId);
+
+  return `<option value="" ${sel === '' ? 'selected' : ''}>— Chưa phân loại —</option>` +
+
+    state.folders.map(fd => `<option value="${esc(fd.id)}" ${sel === String(fd.id) ? 'selected' : ''}>📁 ${esc(fd.name)}</option>`).join('');
+
+}
+
+ 
+
+function renderFileList() {
+
+  const box = $('fileList');
+
+  if (!state.folders.length && !state.files.length) {
+
+    box.innerHTML = `<div class="muted" style="text-align:center;padding:18px 8px;font-size:12px">
+
+      Chưa có thư mục hoặc file Excel nào.<br>Bấm <b>+ Thư mục</b> để tạo nhóm quản lý.
+
+    </div>`;
+
+    return;
+
+  }
+
+ 
+
+  const noticeHtml = (state.mode === 'cloud' && !state.folderSchemaOk)
+
+    ? `<div class="alert alert-warn" style="font-size:11px;padding:8px 10px;margin-bottom:4px">
+
+        Chưa cập nhật bảng <b>folders</b> trên Supabase. Chạy lại file <code>supabase/schema.sql</code> để bật tính năng thư mục online.
+
+      </div>` : '';
+
+ 
+
+  const renderFileItemHtml = f => `
+
+    <button type="button" class="file-item ${state.curFile?.id === f.id && state.view === 'file' ? 'active' : ''}"
+
+      title="${esc(f.original_name ? `File gốc: ${f.original_name}` : f.name)}"
+
+      onclick="openFile(${JSON.stringify(f.id).replace(/"/g, '&quot;')})">
+
+      <div class="file-item-top">
+
+        <svg class="svg-ico file-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+
+        <span class="file-item-name">${esc(f.name)}</span>
+
+      </div>
+
+      <div class="file-item-meta">
+
+        <span>${esc(f.sheet || 'Sheet1')} · Từ dòng ${(f.header_row || 8) + 1}</span>
+
+        <span class="tag tag-${f.state || 'draft'}">${FILE_STATE_LABEL[f.state] || 'Nháp'}</span>
+
+      </div>
+
+    </button>`;
+
+ 
+
+  let html = noticeHtml;
+
+ 
+
+  // Render each folder card
+
+  state.folders.forEach(fd => {
+
+    const key = String(fd.id);
+
+    const expanded = state.expandedFolders.has(key);
+
+    const activeFolder = state.view === 'folder' && String(state.curFolderId) === key;
+
+    const fList = state.files.filter(f => String(f.folder_id ?? '') === key);
+
+    const idArg = JSON.stringify(fd.id).replace(/"/g, '&quot;');
+
+ 
+
+    html += `
+
+      <div class="folder-card ${expanded ? 'expanded' : ''} ${activeFolder ? 'active' : ''}" data-folder-drop="${esc(key)}">
+
+        <div class="folder-head" onclick="openFolderOverview(${idArg})">
+
+          <svg class="folder-chev svg-ico" viewBox="0 0 24 24" onclick="event.stopPropagation(); toggleFolderExpand('${esc(key)}')"><polyline points="9 18 15 12 9 6"/></svg>
+
+          <svg class="folder-ico svg-ico" viewBox="0 0 24 24" fill="#fef3c7" stroke="#f59e0b"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+
+          <span class="folder-name" title="${esc(fd.name)}">${esc(fd.name)}</span>
+
+          <span class="folder-count">${fList.length}</span>
+
+          ${isAdmin() ? `
+
+            <div class="folder-mini-btns" onclick="event.stopPropagation()">
+
+              <button type="button" class="mini-ico-btn" title="Tải nhiều file vào thư mục này" onclick="triggerUpload(${idArg})">+</button>
+
+              <button type="button" class="mini-ico-btn" title="Đổi tên thư mục" onclick="openFolderModal(${idArg})">✎</button>
+
+              <button type="button" class="mini-ico-btn del" title="Xóa thư mục" onclick="deleteFolder(${idArg})">✕</button>
+
+            </div>` : ''}
+
+        </div>
+
+        <div class="folder-body">
+
+          ${fList.length
+
+            ? fList.map(renderFileItemHtml).join('')
+
+            : `<div class="folder-empty">Chưa có file.${isAdmin() ? ` Kéo thả file vào đây hoặc bấm <b>+</b>.` : ''}</div>`}
+
+        </div>
+
+      </div>`;
+
+  });
+
+ 
+
+  // Render ungrouped files if any exist
+
+  const ungrouped = state.files.filter(f => f.folder_id == null || f.folder_id === '' || !state.folders.some(fd => String(fd.id) === String(f.folder_id)));
+
+  if (ungrouped.length) {
+
+    const uKey = '__ungrouped__';
+
+    const expanded = state.expandedFolders.has(uKey);
+
+    const activeUng = state.view === 'folder' && state.curFolderId === null;
+
+    html += `
+
+      <div class="folder-card ${expanded ? 'expanded' : ''} ${activeUng ? 'active' : ''}" data-folder-drop="">
+
+        <div class="folder-head" onclick="openFolderOverview(null)">
+
+          <svg class="folder-chev svg-ico" viewBox="0 0 24 24" onclick="event.stopPropagation(); toggleFolderExpand('${uKey}')"><polyline points="9 18 15 12 9 6"/></svg>
+
+          <svg class="folder-ico ungrouped svg-ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+
+          <span class="folder-name">Chưa phân loại</span>
+
+          <span class="folder-count">${ungrouped.length}</span>
+
+        </div>
+
+        <div class="folder-body">
+
+          ${ungrouped.map(renderFileItemHtml).join('')}
+
+        </div>
+
+      </div>`;
+
+  }
+
+ 
+
+  box.innerHTML = html;
+
+  bindFolderDropZones();
+
+}
+
+ 
+
+function toggleFolderExpand(key) {
+
+  if (state.expandedFolders.has(key)) state.expandedFolders.delete(key);
+
+  else state.expandedFolders.add(key);
+
+  renderFileList();
+
+}
+
+ 
+
+function bindFolderDropZones() {
+
+  document.querySelectorAll('.folder-card[data-folder-drop]').forEach(el => {
+
+    const raw = el.getAttribute('data-folder-drop');
+
+    const folderId = raw === '' ? null : (state.mode === 'cloud' && /^\d+$/.test(raw) ? Number(raw) : raw);
+
+    el.addEventListener('dragenter', e => { e.preventDefault(); e.stopPropagation(); el.classList.add('drag-over'); });
+
+    el.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); el.classList.add('drag-over'); });
+
+    el.addEventListener('dragleave', e => {
+
+      if (!el.contains(e.relatedTarget)) el.classList.remove('drag-over');
+
+    });
+
+    el.addEventListener('drop', e => {
+
+      e.preventDefault(); e.stopPropagation();
+
+      el.classList.remove('drag-over');
+
+      if (!isAdmin()) { toast('Chỉ Admin mới có quyền tải file lên.', 'warn'); return; }
+
+      if (e.dataTransfer?.files?.length) handleFilesPicked(e.dataTransfer.files, folderId);
+
+    });
+
+  });
+
+}
+
+ 
+
+/* ===== Folder CRUD ===== */
+
+function openFolderModal(editId = null) {
+
+  if (state.mode === 'cloud' && !state.folderSchemaOk) {
+
+    toast('Hãy chạy lại supabase/schema.sql để tạo bảng folders trước.', 'warn');
+
+    return;
+
+  }
+
+  state.folderEditId = editId;
+
+  const existing = editId != null ? state.folders.find(f => String(f.id) === String(editId)) : null;
+
+  $('folderModalTitle').textContent = existing ? 'Đổi tên thư mục' : 'Tạo thư mục mới';
+
+  $('folderNameInput').value = existing ? existing.name : '';
+
+  $('folderModal').classList.remove('hide');
+
+  setTimeout(() => $('folderNameInput').focus(), 60);
+
+}
+
+ 
+
+function closeFolderModal() {
+
+  $('folderModal').classList.add('hide');
+
+  state.folderEditId = null;
+
+}
+
+ 
+
+async function createFolderRecord(name) {
+
+  if (state.mode === 'cloud') {
+
+    const { data, error } = await state.sb.from('folders').insert({ name, created_by: state.me.id }).select().single();
+
+    if (error) throw error;
+
+    return data;
+
+  }
+
+  const folder = { id: 'fld-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name, created_at: new Date().toISOString() };
+
+  const list = getDemoFolders();
+
+  list.unshift(folder);
+
+  saveDemoFolders(list);
+
+  return folder;
+
+}
+
+ 
+
+async function submitFolderModal() {
+
+  const name = $('folderNameInput').value.trim();
+
+  if (!name) { toast('Vui lòng nhập tên thư mục.', 'warn'); $('folderNameInput').focus(); return; }
+
+  const btn = $('folderSaveBtn');
+
+  btn.disabled = true;
+
+  try {
+
+    if (state.folderEditId != null) {
+
+      if (state.mode === 'cloud') {
+
+        const { error } = await state.sb.from('folders').update({ name }).eq('id', state.folderEditId);
+
+        if (error) throw error;
+
+      } else {
+
+        const list = getDemoFolders();
+
+        const idx = list.findIndex(f => String(f.id) === String(state.folderEditId));
+
+        if (idx >= 0) { list[idx].name = name; saveDemoFolders(list); }
+
+      }
+
+      const eid = state.folderEditId;
+
+      closeFolderModal();
+
+      await loadFiles();
+
+      if (state.view === 'folder' && String(state.curFolderId) === String(eid)) openFolderOverview(eid);
+
+      toast(`Đã đổi tên thư mục thành "${name}"`, 'ok');
+
+    } else {
+
+      const fd = await createFolderRecord(name);
+
+      state.expandedFolders.add(String(fd.id));
+
+      closeFolderModal();
+
+      await loadFiles();
+
+      openFolderOverview(fd.id);
+
+      toast(`Đã tạo thư mục "${name}"`, 'ok');
+
+    }
+
+  } catch (err) {
+
+    toast('Lỗi lưu thư mục: ' + (err.message || err), 'err');
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+}
+
+ 
+
+async function deleteFolder(folderId) {
+
+  const fd = state.folders.find(f => String(f.id) === String(folderId));
+
+  if (!fd) return;
+
+  const count = state.files.filter(f => String(f.folder_id ?? '') === String(folderId)).length;
+
+  const msg = count
+
+    ? `Xóa thư mục "${fd.name}"?\n${count} file bên trong sẽ KHÔNG bị xóa, mà chuyển sang mục "Chưa phân loại".`
+
+    : `Xóa thư mục rỗng "${fd.name}"?`;
+
+  if (!confirm(msg)) return;
+
+  try {
+
+    if (state.mode === 'cloud') {
+
+      const { error } = await state.sb.from('folders').delete().eq('id', folderId);
+
+      if (error) throw error;
+
+    } else {
+
+      saveDemoFolders(getDemoFolders().filter(f => String(f.id) !== String(folderId)));
+
+      const meta = getDemoMeta().map(f => String(f.folder_id ?? '') === String(folderId) ? { ...f, folder_id: null } : f);
+
+      saveDemoMeta(meta);
+
+    }
+
+    state.expandedFolders.delete(String(folderId));
+
+    await loadFiles();
+
+    if (state.view === 'folder' && String(state.curFolderId) === String(folderId)) {
+
+      if (state.folders.length) openFolderOverview(state.folders[0].id);
+
+      else showActiveOrWelcome();
+
+    }
+
+    toast(`Đã xóa thư mục "${fd.name}"`, 'info');
+
+  } catch (err) {
+
+    toast('Lỗi xóa thư mục: ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+async function moveFileToFolder(fileId, newFolderIdRaw) {
+
+  const folder_id = newFolderIdRaw === '' || newFolderIdRaw == null
+
+    ? null
+
+    : (state.mode === 'cloud' && /^\d+$/.test(String(newFolderIdRaw)) ? Number(newFolderIdRaw) : newFolderIdRaw);
+
+  try {
+
+    if (state.mode === 'cloud') {
+
+      const { error } = await state.sb.from('files').update({ folder_id, updated_at: new Date().toISOString() }).eq('id', fileId);
+
+      if (error) throw error;
+
+    } else {
+
+      const list = getDemoMeta();
+
+      const idx = list.findIndex(f => String(f.id) === String(fileId));
+
+      if (idx >= 0) { list[idx].folder_id = folder_id; saveDemoMeta(list); }
+
+    }
+
+    if (state.curFile && String(state.curFile.id) === String(fileId)) state.curFile.folder_id = folder_id;
+
+    if (folder_id != null) state.expandedFolders.add(String(folder_id));
+
+    await loadFiles();
+
+    const fName = folder_id != null ? (state.folders.find(x => String(x.id) === String(folder_id))?.name || 'thư mục') : 'Chưa phân loại';
+
+    toast(`Đã chuyển file vào "${fName}"`, 'ok');
+
+  } catch (err) {
+
+    toast('Lỗi chuyển thư mục: ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+function openFolderOverview(folderId) {
+
+  flushAllSaves();
+
+  state.view = 'folder';
+
+  state.curFolderId = folderId;
+
+  const key = folderId == null ? '__ungrouped__' : String(folderId);
+
+  state.expandedFolders.add(key);
+
+  renderFileList();
+
+ 
+
+  const fd = folderId != null ? state.folders.find(f => String(f.id) === String(folderId)) : null;
+
+  const title = fd ? fd.name : 'Chưa phân loại';
+
+  const fList = folderId != null
+
+    ? state.files.filter(f => String(f.folder_id ?? '') === String(folderId))
+
+    : state.files.filter(f => f.folder_id == null || f.folder_id === '' || !state.folders.some(x => String(x.id) === String(f.folder_id)));
+
+ 
+
+  const cnt = s => fList.filter(f => f.state === s).length;
+
+  const idArg = fd ? JSON.stringify(fd.id).replace(/"/g, '&quot;') : 'null';
+
+ 
+
+  $('mainArea').innerHTML = `
+
+    <div class="card folder-hero">
+
+      <div class="row" style="gap:14px">
+
+        <div class="folder-hero-icon">
+
+          <svg class="svg-ico" style="width:24px;height:24px" viewBox="0 0 24 24" fill="#fde68a" stroke="#d97706"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+
+        </div>
+
+        <div>
+
+          <h1 style="margin:0;font-size:20px;font-weight:800">${esc(title)}</h1>
+
+          <div class="muted" style="font-size:12.5px;margin-top:2px">
+
+            <b>${fList.length}</b> file trong thư mục · ${cnt('approved')} đã duyệt · ${cnt('submitted')} chờ duyệt · ${cnt('changes_requested')} cần sửa
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        ${isAdmin() ? `<button class="btn btn-sm" onclick="triggerUpload(${idArg})">+ Thêm nhiều file vào đây</button>` : ''}
+
+        ${isAdmin() && fd ? `<button class="btn btn-ghost btn-sm" onclick="openFolderModal(${idArg})">✎ Đổi tên</button>` : ''}
+
+        ${isAdmin() && fd ? `<button class="btn btn-danger btn-sm" onclick="deleteFolder(${idArg})">Xóa thư mục</button>` : ''}
+
+      </div>
+
+    </div>
+
+ 
+
+    ${fList.length ? `
+
+      <div class="folder-grid">
+
+        ${fList.map(f => `
+
+          <button type="button" class="card station-card" onclick="openFile(${JSON.stringify(f.id).replace(/"/g, '&quot;')})">
+
+            <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
+
+              <div class="station-card-title">${esc(f.name)}</div>
+
+              <span class="tag tag-${f.state || 'draft'}">${FILE_STATE_LABEL[f.state] || 'Nháp'}</span>
+
+            </div>
+
+            <div class="station-card-orig" title="${esc(f.original_name || f.name)}">
+
+              ${f.original_name ? `File gốc: ${esc(f.original_name)}` : `Sheet: ${esc(f.sheet || 'Sheet1')}`}
+
+            </div>
+
+            <div class="station-card-foot">
+
+              <span>${esc(f.sheet || 'Sheet1')} · Dữ liệu từ dòng ${(f.header_row || 8) + 1}</span>
+
+              <span style="color:var(--primary);font-weight:600">Mở sửa →</span>
+
+            </div>
+
+          </button>
+
+        `).join('')}
+
+      </div>
+
+    ` : `
+
+      <div class="welcome" style="padding:46px 24px">
+
+        <div class="welcome-icon" style="background:#fef3c7;color:#d97706">
+
+          <svg class="svg-ico" style="width:28px;height:28px" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+
+        </div>
+
+        <h2>Thư mục này chưa có file nào</h2>
+
+        <p>Bạn có thể chọn <b>1 hoặc nhiều file Excel</b> cùng lúc để bỏ vào thư mục <b>${esc(title)}</b>. Hệ thống sẽ tự động rút gọn tên file còn <b>“Trạm …”</b>.</p>
+
+        ${isAdmin() ? `<button class="btn" onclick="triggerUpload(${idArg})">+ Chọn file Excel đưa vào thư mục</button>` : ''}
+
+      </div>
+
+    `}
+
+  `;
+
+}
+
+ 
+
+/* =====================================================================
+
+   EXCEL LOADING HELPERS (ExcelJS + SheetJS fallback for .xls)
+
+===================================================================== */
+
+function cellTextOf(cell) {
+
+  if (!cell) return '';
+
+  try {
+
+    if (cell.text != null && cell.text !== '') return String(cell.text);
+
+    const v = cell.value;
+
+    if (v == null) return '';
+
+    if (v instanceof Date) return v.toLocaleDateString('vi-VN');
+
+    if (typeof v === 'object') {
+
+      if (v.result != null) return String(v.result);
+
+      if (Array.isArray(v.richText)) return v.richText.map(t => t.text).join('');
+
+      if (v.text != null) return String(v.text);
+
+      return '';
+
+    }
+
+    return String(v);
+
+  } catch { return ''; }
+
+}
+
+ 
+
+async function loadWorkbookFromBuffer(arrayBuffer, fileName) {
+
+  const isXls = /\.xls$/i.test(fileName) && !/\.xlsx$/i.test(fileName);
+
+  if (!isXls) {
+
+    const wb = new ExcelJS.Workbook();
+
+    await wb.xlsx.load(arrayBuffer);
+
+    return { wb, buf: arrayBuffer, converted: false };
+
+  }
+
+  // Convert legacy .xls -> .xlsx buffer via SheetJS so ExcelJS can edit & export cleanly
+
+  const sx = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+
+  const xlsxArr = XLSX.write(sx, { bookType: 'xlsx', type: 'array' });
+
+  const wb = new ExcelJS.Workbook();
+
+  await wb.xlsx.load(xlsxArr);
+
+  return { wb, buf: xlsxArr, converted: true };
+
+}
+
+ 
+
+function detectDefaultsForSheet(ws) {
+
+  // Mặc định cố định: dòng tiêu đề 8, dữ liệu lấy từ dòng 9 trở đi
+
+  const headerRow = 8;
+
+ 
+
+  let statusCol = 'K';
+
+  let noteCol = 'L';
+
+  const hRow = ws.getRow(headerRow);
+
+  const maxC = Math.max(ws.columnCount || 1, 1);
+
+  for (let c = 1; c <= maxC; c++) {
+
+    const txt = cellTextOf(hRow.getCell(c)).toLowerCase().trim();
+
+    if (!txt) continue;
+
+    if (/(spare\s*parts?\s*status|trạng\s*thái|tình\s*trạng|status)/i.test(txt)) statusCol = colLet(c);
+
+    if (/(^note$|ghi\s*chú|remark|comment)/i.test(txt)) noteCol = colLet(c);
+
+  }
+
+  if (colNum(statusCol) > maxC && maxC >= 2) statusCol = colLet(Math.max(1, maxC - 1));
+
+  if (colNum(noteCol) > maxC && maxC >= 1) noteCol = colLet(maxC);
+
+ 
+
+  return { headerRow, statusCol, noteCol };
+
+}
+
+ 
+
+/* =====================================================================
+
+   UPLOAD (SINGLE + MULTI-FILE BATCH) & CONFIG MODAL
+
+===================================================================== */
+
+function triggerUpload(targetFolderId = null) {
+
+  state.uploadTargetFolderId = targetFolderId !== undefined ? targetFolderId : null;
+
+  $('fileInput').click();
+
+}
+
+ 
+
+async function handleFilesPicked(fileList, targetFolderId = null) {
+
+  const files = Array.from(fileList || []).filter(f => /\.(xlsx|xls)$/i.test(f.name));
+
+  if (!files.length) {
+
+    toast('Vui lòng chọn file Excel (.xlsx hoặc .xls).', 'warn');
+
+    return;
+
+  }
+
+ 
+
+  // Single file -> open full config modal (pre-filled with "Trạm ...")
+
+  if (files.length === 1) {
+
+    const file = files[0];
+
+    try {
+
+      setSaveState('saving', 'Đang đọc file...');
+
+      const buf = await file.arrayBuffer();
+
+      const { wb, buf: normalizedBuf, converted } = await loadWorkbookFromBuffer(buf, file.name);
+
+      if (!wb.worksheets.length) {
+
+        toast('File Excel không có sheet nào.', 'err');
+
+        setSaveState('', 'Sẵn sàng');
+
+        return;
+
+      }
+
+      const extInfo = extractStationName(file.name);
+
+      state.pendingConfig = {
+
+        isEdit: false,
+
+        wb,
+
+        buf: normalizedBuf,
+
+        originalName: file.name,
+
+        fileName: extInfo.name,
+
+        nameMatched: extInfo.matched,
+
+        targetFolderId: targetFolderId ?? (state.view === 'folder' ? state.curFolderId : null)
+
+      };
+
+      openConfigModal();
+
+      setSaveState('', 'Sẵn sàng');
+
+      if (converted) toast('Đã tự động chuyển .xls sang .xlsx để chỉnh sửa giữ định dạng.', 'info');
+
+    } catch (err) {
+
+      console.error(err);
+
+      setSaveState('error', 'Lỗi đọc file');
+
+      toast('Không đọc được file Excel: ' + (err.message || err), 'err');
+
+    }
+
+    return;
+
+  }
+
+ 
+
+  // Multiple files -> open Batch Upload Modal
+
+  setSaveState('saving', `Đang đọc ${files.length} file...`);
+
+  const parsed = [];
+
+  for (const file of files) {
+
+    try {
+
+      const buf = await file.arrayBuffer();
+
+      const { wb, buf: normalizedBuf } = await loadWorkbookFromBuffer(buf, file.name);
+
+      if (!wb.worksheets.length) continue;
+
+      const ws = wb.worksheets[0];
+
+      const defs = detectDefaultsForSheet(ws);
+
+      const ext = extractStationName(file.name);
+
+      parsed.push({
+
+        originalName: file.name,
+
+        displayName: ext.name,
+
+        matched: ext.matched,
+
+        buf: normalizedBuf,
+
+        sheet: ws.name,
+
+        headerRow: defs.headerRow,
+
+        statusCol: defs.statusCol,
+
+        noteCol: defs.noteCol,
+
+        rowCount: ws.rowCount,
+
+        colCount: Math.max(ws.columnCount || 1, 1),
+
+        ws
+
+      });
+
+    } catch (err) {
+
+      toast(`Bỏ qua "${file.name}": ${err.message || err}`, 'warn');
+
+    }
+
+  }
+
+  setSaveState('', 'Sẵn sàng');
+
+  if (!parsed.length) return;
+
+ 
+
+  state.pendingBatch = {
+
+    items: parsed,
+
+    targetFolderId: targetFolderId ?? (state.view === 'folder' ? state.curFolderId : null)
+
+  };
+
+  openBatchModal();
+
+}
+
+ 
+
+function openBatchModal() {
+
+  const pb = state.pendingBatch;
+
+  if (!pb || !pb.items.length) return;
+
+  const first = pb.items[0];
+
+  $('batchModalTitle').textContent = `Tải lên ${pb.items.length} file vào thư mục`;
+
+  $('batchFolder').innerHTML = folderOptionsHtml(pb.targetFolderId);
+
+  $('batchNewFolderName').value = '';
+
+  $('batchHeaderRow').value = first.headerRow;
+
+  $('batchStatusCol').value = first.statusCol;
+
+  $('batchNoteCol').value = first.noteCol;
+
+  $('batchProgress').classList.add('hide');
+
+  $('batchSaveBtn').textContent = `Tải lên tất cả (${pb.items.length} file)`;
+
+  renderBatchTable();
+
+  $('batchModal').classList.remove('hide');
+
+}
+
+ 
+
+function closeBatchModal() {
+
+  $('batchModal').classList.add('hide');
+
+  state.pendingBatch = null;
+
+}
+
+ 
+
+function renderBatchTable() {
+
+  const pb = state.pendingBatch;
+
+  if (!pb) return;
+
+  const hr = Math.max(1, parseInt($('batchHeaderRow').value, 10) || 8);
+
+  $('batchTableBody').innerHTML = pb.items.map((it, idx) => `
+
+    <tr>
+
+      <td class="muted mono">${idx + 1}</td>
+
+      <td><div class="batch-orig" title="${esc(it.originalName)}">${esc(it.originalName)}</div></td>
+
+      <td>
+
+        <input class="input input-sm" style="width:100%" value="${esc(it.displayName)}"
+
+          oninput="if(state.pendingBatch) state.pendingBatch.items[${idx}].displayName = this.value">
+
+      </td>
+
+      <td class="muted" style="font-size:11.5px;white-space:nowrap">${esc(it.sheet)} · ${Math.max(0, it.rowCount - hr)} dòng</td>
+
+      <td>${it.matched ? '<span class="name-badge-ok">✓ Đã lấy Trạm</span>' : '<span class="name-badge-fallback">Giữ tên gốc</span>'}</td>
+
+    </tr>
+
+  `).join('');
+
+  $('batchColsNote').innerHTML = `Cấu hình chung: tiêu đề dòng <b>${hr}</b> (dữ liệu lấy từ dòng <b>${hr + 1}</b> trở đi), trạng thái cột <b>${esc($('batchStatusCol').value.toUpperCase() || 'K')}</b>, ghi chú cột <b>${esc($('batchNoteCol').value.toUpperCase() || 'L')}</b>. Bạn có thể chỉnh riêng từng file sau khi tải lên.`;
+
+}
+
+ 
+
+function updateBatchPreviewMeta() { renderBatchTable(); }
+
+ 
+
+async function createFolderFromBatch() {
+
+  const name = $('batchNewFolderName').value.trim();
+
+  if (!name) { toast('Gõ tên thư mục mới trước nhé.', 'warn'); $('batchNewFolderName').focus(); return; }
+
+  if (state.mode === 'cloud' && !state.folderSchemaOk) {
+
+    toast('Hãy chạy lại supabase/schema.sql để bật thư mục trên Supabase.', 'warn'); return;
+
+  }
+
+  try {
+
+    const fd = await createFolderRecord(name);
+
+    state.expandedFolders.add(String(fd.id));
+
+    await loadFiles();
+
+    $('batchFolder').innerHTML = folderOptionsHtml(fd.id);
+
+    $('batchNewFolderName').value = '';
+
+    if (state.pendingBatch) state.pendingBatch.targetFolderId = fd.id;
+
+    toast(`Đã tạo thư mục "${name}"`, 'ok');
+
+  } catch (err) {
+
+    toast('Lỗi tạo thư mục: ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+async function saveBatchUpload() {
+
+  const pb = state.pendingBatch;
+
+  if (!pb || !pb.items.length) return;
+
+  const rawFolder = $('batchFolder').value;
+
+  const folder_id = rawFolder === '' ? null : (state.mode === 'cloud' && /^\d+$/.test(rawFolder) ? Number(rawFolder) : rawFolder);
+
+  const header_row = Math.max(1, parseInt($('batchHeaderRow').value, 10) || 8);
+
+  const status_col = ($('batchStatusCol').value || 'K').toUpperCase().replace(/[^A-Z]/g, '') || 'K';
+
+  const note_col = ($('batchNoteCol').value || 'L').toUpperCase().replace(/[^A-Z]/g, '') || 'L';
+
+ 
+
+  const btn = $('batchSaveBtn');
+
+  const prog = $('batchProgress');
+
+  btn.disabled = true;
+
+  prog.classList.remove('hide');
+
+ 
+
+  let okCount = 0;
+
+  for (let i = 0; i < pb.items.length; i++) {
+
+    const it = pb.items[i];
+
+    const name = (it.displayName || '').trim() || extractStationName(it.originalName).name;
+
+    prog.textContent = `Đang tải lên (${i + 1}/${pb.items.length}): ${name}...`;
+
+ 
+
+    const visible_cols = [];
+
+    for (let c = 1; c <= Math.min(it.colCount, 12); c++) {
+
+      const l = colLet(c);
+
+      if (l !== status_col && l !== note_col) visible_cols.push(l);
+
+    }
+
+    if (!visible_cols.length) visible_cols.push(status_col, note_col);
+
+ 
+
+    try {
+
+      const safeName = `${Date.now()}_${i}_${it.originalName.replace(/[^\w.-]/g, '_')}`;
+
+      if (state.mode === 'cloud') {
+
+        const blob = new Blob([it.buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+        const up = await state.sb.storage.from('excel').upload(safeName, blob);
+
+        if (up.error) throw up.error;
+
+        const payload = {
+
+          name, path: safeName, sheet: it.sheet, header_row, status_col, note_col, visible_cols,
+
+          state: 'draft', created_by: state.me.id
+
+        };
+
+        if (state.folderSchemaOk) {
+
+          payload.folder_id = folder_id;
+
+          payload.original_name = it.originalName;
+
+        }
+
+        const { error } = await state.sb.from('files').insert(payload);
+
+        if (error) throw error;
+
+      } else {
+
+        const newId = `local-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`;
+
+        await idbPut(newId, it.buf);
+
+        const list = getDemoMeta();
+
+        list.unshift({
+
+          id: newId, name, original_name: it.originalName, folder_id,
+
+          path: safeName, sheet: it.sheet, header_row, status_col, note_col, visible_cols,
+
+          state: 'draft', review_note: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString()
+
+        });
+
+        saveDemoMeta(list);
+
+      }
+
+      okCount++;
+
+    } catch (err) {
+
+      toast(`Lỗi tải "${name}": ${err.message || err}`, 'err');
+
+    }
+
+  }
+
+ 
+
+  btn.disabled = false;
+
+  closeBatchModal();
+
+  if (okCount > 0) {
+
+    const fdName = folder_id != null ? state.folders.find(x => String(x.id) === String(folder_id))?.name : null;
+
+    await addNotification('member', `Đã tải lên ${okCount} file mới${fdName ? ` vào thư mục "${fdName}"` : ''}.`);
+
+  }
+
+  await loadFiles();
+
+  openFolderOverview(folder_id);
+
+  toast(`Đã tải lên thành công ${okCount}/${pb.items.length} file!`, 'ok');
+
+}
+
+ 
+
+function applyExtractToCfgName() {
+
+  const pc = state.pendingConfig;
+
+  if (!pc) return;
+
+  const src = pc.originalName || pc.existing?.original_name || $('cfgName').value;
+
+  const ext = extractStationName(src);
+
+  $('cfgName').value = ext.name;
+
+  if (!ext.matched) toast('Không thấy chữ "Trạm" trong tên file gốc.', 'warn');
+
+}
+
+ 
+
+function openEditCurrentConfig() {
+
+  if (!state.curFile || !state.wb) return;
+
+  state.pendingConfig = {
+
+    isEdit: true,
+
+    fileId: state.curFile.id,
+
+    wb: state.wb,
+
+    buf: state.rawBuf,
+
+    originalName: state.curFile.original_name || state.curFile.name,
+
+    fileName: state.curFile.name,
+
+    existing: state.curFile,
+
+    targetFolderId: state.curFile.folder_id ?? null
+
+  };
+
+  openConfigModal();
+
+}
+
+ 
+
+function openConfigModal() {
+
+  const pc = state.pendingConfig;
+
+  if (!pc) return;
+
+  $('configModalTitle').textContent = pc.isEdit ? 'Cấu hình hiển thị file' : 'Thiết lập file Excel mới';
+
+  $('cfgName').value = pc.fileName;
+
+  $('cfgFolder').innerHTML = folderOptionsHtml(pc.targetFolderId ?? null);
+
+  $('cfgOrigHint').textContent = pc.originalName
+
+    ? `File gốc: ${pc.originalName}${(!pc.isEdit && pc.nameMatched) ? '  ✓ Đã tự lấy "Trạm …"' : ''}`
+
+    : '';
+
+  $('cfgSheet').innerHTML = pc.wb.worksheets.map(s => `<option value="${esc(s.name)}">${esc(s.name)} (${s.rowCount} dòng)</option>`).join('');
+
+ 
+
+  if (pc.isEdit && pc.existing) {
+
+    $('cfgSheet').value = pc.existing.sheet;
+
+    $('cfgHeaderRow').value = pc.existing.header_row || 8;
+
+    $('cfgStatusCol').value = pc.existing.status_col || 'K';
+
+    $('cfgNoteCol').value = pc.existing.note_col || 'L';
+
+  } else {
+
+    const first = pc.wb.worksheets[0];
+
+    const d = detectDefaultsForSheet(first);
+
+    $('cfgSheet').value = first.name;
+
+    $('cfgHeaderRow').value = d.headerRow;
+
+    $('cfgStatusCol').value = d.statusCol;
+
+    $('cfgNoteCol').value = d.noteCol;
+
+  }
+
+  renderConfigCols();
+
+  $('configModal').classList.remove('hide');
+
+}
+
+ 
+
+function closeConfigModal() {
+
+  $('configModal').classList.add('hide');
+
+  state.pendingConfig = null;
+
+}
+
+ 
+
+function renderConfigCols() {
+
+  const pc = state.pendingConfig;
+
+  if (!pc) return;
+
+  const ws = pc.wb.getWorksheet($('cfgSheet').value) || pc.wb.worksheets[0];
+
+  const hr = Math.max(1, parseInt($('cfgHeaderRow').value, 10) || 8);
+
+  const hRow = ws.getRow(hr);
+
+  const maxCol = Math.min(Math.max(ws.columnCount || 1, 1), 60);
+
+  const preChecked = pc.isEdit && pc.existing?.visible_cols ? new Set(pc.existing.visible_cols) : null;
+
+ 
+
+  const sCol = $('cfgStatusCol').value.toUpperCase();
+
+  const nCol = $('cfgNoteCol').value.toUpperCase();
+
+ 
+
+  let html = '';
+
+  for (let c = 1; c <= maxCol; c++) {
+
+    const l = colLet(c);
+
+    const label = cellTextOf(hRow.getCell(c)).trim() || `Cột ${l}`;
+
+    const checked = preChecked ? preChecked.has(l) : (l !== sCol && l !== nCol && c <= 10);
+
+    html += `
+
+      <label class="col-chip" title="${esc(l + ': ' + label)}">
+
+        <input type="checkbox" class="cfg-col-cb" value="${l}" ${checked ? 'checked' : ''}>
+
+        <b>${l}</b>
+
+        <span>${esc(label)}</span>
+
+      </label>`;
+
+  }
+
+  $('cfgColsGrid').innerHTML = html;
+
+ 
+
+  const dataRows = Math.max(0, ws.rowCount - hr);
+
+  $('cfgPreview').innerHTML = `Sheet <b>${esc(ws.name)}</b>: tiêu đề tại dòng <b>${hr}</b>, dữ liệu lấy từ dòng <b>${hr + 1}</b> trở đi (khoảng <b>${dataRows}</b> dòng, tổng ${maxCol} cột).`;
+
+}
+
+ 
+
+function toggleAllCfgCols(flag) {
+
+  document.querySelectorAll('.cfg-col-cb').forEach(cb => cb.checked = flag);
+
+}
+
+ 
+
+async function saveFileConfig() {
+
+  const pc = state.pendingConfig;
+
+  if (!pc) return;
+
+  const name = $('cfgName').value.trim() || pc.fileName;
+
+  const rawFolder = $('cfgFolder').value;
+
+  const folder_id = rawFolder === '' ? null : (state.mode === 'cloud' && /^\d+$/.test(rawFolder) ? Number(rawFolder) : rawFolder);
+
+  const sheet = $('cfgSheet').value;
+
+  const header_row = Math.max(1, parseInt($('cfgHeaderRow').value, 10) || 8);
+
+  const status_col = ($('cfgStatusCol').value || 'K').toUpperCase().replace(/[^A-Z]/g, '') || 'K';
+
+  const note_col = ($('cfgNoteCol').value || 'L').toUpperCase().replace(/[^A-Z]/g, '') || 'L';
+
+  let visible_cols = [...document.querySelectorAll('.cfg-col-cb:checked')].map(x => x.value);
+
+  if (!visible_cols.length) visible_cols = [status_col, note_col];
+
+ 
+
+  const btn = $('cfgSaveBtn');
+
+  btn.disabled = true;
+
+  try {
+
+    if (pc.isEdit) {
+
+      if (state.mode === 'cloud') {
+
+        const patch = { name, sheet, header_row, status_col, note_col, visible_cols, updated_at: new Date().toISOString() };
+
+        if (state.folderSchemaOk) patch.folder_id = folder_id;
+
+        const { error } = await state.sb.from('files').update(patch).eq('id', pc.fileId);
+
+        if (error) throw error;
+
+      } else {
+
+        const list = getDemoMeta();
+
+        const idx = list.findIndex(f => String(f.id) === String(pc.fileId));
+
+        if (idx >= 0) {
+
+          list[idx] = { ...list[idx], name, folder_id, sheet, header_row, status_col, note_col, visible_cols, updated_at: new Date().toISOString() };
+
+          saveDemoMeta(list);
+
+        }
+
+      }
+
+      if (folder_id != null) state.expandedFolders.add(String(folder_id));
+
+      closeConfigModal();
+
+      await loadFiles();
+
+      await openFile(pc.fileId);
+
+      toast('Đã cập nhật cấu hình file.', 'ok');
+
+    } else {
+
+      const origBase = pc.originalName || name;
+
+      const path = `${Date.now()}_${origBase.replace(/[^\w.-]/g, '_')}`;
+
+      let newId;
+
+      if (state.mode === 'cloud') {
+
+        const blob = new Blob([pc.buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+        const up = await state.sb.storage.from('excel').upload(path, blob);
+
+        if (up.error) throw up.error;
+
+        const payload = {
+
+          name, path, sheet, header_row, status_col, note_col, visible_cols,
+
+          state: 'draft', created_by: state.me.id
+
+        };
+
+        if (state.folderSchemaOk) {
+
+          payload.folder_id = folder_id;
+
+          payload.original_name = origBase;
+
+        }
+
+        const { data, error } = await state.sb.from('files').insert(payload).select().single();
+
+        if (error) throw error;
+
+        newId = data.id;
+
+        await addNotification('member', `Admin vừa tải lên file mới: ${name}`, newId);
+
+      } else {
+
+        newId = 'local-' + Date.now();
+
+        await idbPut(newId, pc.buf);
+
+        const list = getDemoMeta();
+
+        list.unshift({
+
+          id: newId, name, original_name: origBase, folder_id, path, sheet, header_row, status_col, note_col, visible_cols,
+
+          state: 'draft', review_note: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString()
+
+        });
+
+        saveDemoMeta(list);
+
+        await addNotification('member', `Đã thêm file mới: ${name}`, newId);
+
+      }
+
+      if (folder_id != null) state.expandedFolders.add(String(folder_id));
+
+      closeConfigModal();
+
+      await loadFiles();
+
+      await openFile(newId);
+
+      toast(`Đã tải lên "${name}"`, 'ok');
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    toast('Lỗi lưu file: ' + (err.message || err), 'err');
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+}
+
+ 
+
+/* =====================================================================
+
+   SAMPLE FILE GENERATOR (For instant tryout in Offline mode)
+
+===================================================================== */
+
+async function createSampleFile() {
+
+  try {
+
+    const wb = new ExcelJS.Workbook();
+
+    const ws = wb.addWorksheet('Template');
+
+    ws.getCell('A1').value = 'BÁO CÁO THU HỒI LINH KIỆN MẪU (DEMO)';
+
+    ws.getCell('A1').font = { bold: true, size: 14, color: { argb: 'FF1E3A8A' } };
+
+    ws.getCell('A2').value = 'Ngày lập: ' + new Date().toLocaleDateString('vi-VN');
+
+    ws.getCell('A3').value = 'Ghi chú: File mẫu minh họa dòng tiêu đề tại hàng 8, cột K (Status) và cột L (Note).';
+
+ 
+
+    const headers = ['No.', 'Request ID', 'Site', 'Customer', 'Category', 'Part Code', 'Part Name', 'Model', 'Qty', 'Return Date', 'Spare Parts Status', 'Note'];
+
+    const hRow = ws.getRow(8);
+
+    headers.forEach((h, i) => {
+
+      const c = hRow.getCell(i + 1);
+
+      c.value = h;
+
+      c.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF2563EB' } };
+
+      c.alignment = { vertical: 'middle', horizontal: 'center' };
+
+    });
+
+ 
+
+    const sampleData = [
+
+      [1, 'REQ-2601', 'HAN', 'Client Alpha', 'Mainboard', 'PN-MB-0012', 'Bo mạch chủ nguồn 24V', 'NX-400', 2, '18/12/2026', 'Tốt', 'OK'],
+
+      [2, 'REQ-2602', 'SGN', 'Client Beta', 'Sensor', 'PN-SN-0084', 'Cảm biến quang E3Z', 'E3Z-T61', 5, '19/12/2026', 'Tốt', 'OK'],
+
+      [3, 'REQ-2603', 'DAD', 'Client Alpha', 'Power Supply', 'PN-PW-0192', 'Bộ nguồn 24V 10A', 'S8VK-G', 1, '19/12/2026', '', ''],
+
+      [4, 'REQ-2604', 'HAN', 'Client Gamma', 'Cable', 'PN-CB-0301', 'Cáp tín hiệu chống nhiễu 5m', 'CAB-5M', 8, '20/12/2026', '', 'Không có hàng'],
+
+      [5, 'REQ-2605', 'SGN', 'Client Beta', 'Motor', 'PN-MT-0450', 'Servo motor 400W', 'MR-J4-40', 1, '20/12/2026', '', ''],
+
+      [6, 'REQ-2606', 'HAN', 'Client Delta', 'Display', 'PN-DP-0512', 'Màn hình HMI 7 inch', 'GT2507', 2, '21/12/2026', 'Hư', 'OK'],
+
+      [7, 'REQ-2607', 'HPH', 'Client Alpha', 'Relay', 'PN-RL-0622', 'Rơ-le trung gian 24VDC', 'MY2N-GS', 12, '21/12/2026', 'Tốt', 'OK']
+
+    ];
+
+    sampleData.forEach((arr, idx) => {
+
+      const row = ws.getRow(9 + idx);
+
+      arr.forEach((v, ci) => { row.getCell(ci + 1).value = v; });
+
+    });
+
+ 
+
+    const widths = [6, 13, 8, 16, 14, 15, 28, 12, 6, 13, 20, 26];
+
+    widths.forEach((w, i) => ws.getColumn(i + 1).width = w);
+
+ 
+
+    const samples = [
+
+      { orig: 'Bao cao thu hoi Trạm Cầu Giấy - 19-12-2026.xlsx', st: 'draft' },
+
+      { orig: '20261219_Trạm_Bình_Dương_Template.xlsx', st: 'submitted' },
+
+      { orig: 'Returngood Trạm Đà Nẵng (copy).xlsx', st: 'approved' }
+
+    ];
+
+    const folder = await createFolderRecord('Đợt thu hồi Tháng 12');
+
+    state.expandedFolders.add(String(folder.id));
+
+ 
+
+    const baseBuf = await wb.xlsx.writeBuffer();
+
+    const list = getDemoMeta();
+
+    for (let i = 0; i < samples.length; i++) {
+
+      const s = samples[i];
+
+      const ext = extractStationName(s.orig);
+
+      const id = `local-sample-${Date.now()}-${i}`;
+
+      await idbPut(id, baseBuf);
+
+      list.unshift({
+
+        id,
+
+        name: ext.name,
+
+        original_name: s.orig,
+
+        folder_id: folder.id,
+
+        path: id,
+
+        sheet: 'Template',
+
+        header_row: 8,
+
+        status_col: 'K',
+
+        note_col: 'L',
+
+        visible_cols: ['A', 'B', 'C', 'F', 'G', 'H', 'I', 'J'],
+
+        state: s.st,
+
+        review_note: '',
+
+        created_at: new Date().toISOString(),
+
+        updated_at: new Date().toISOString()
+
+      });
+
+    }
+
+    saveDemoMeta(list);
+
+    await loadFiles();
+
+    openFolderOverview(folder.id);
+
+    toast('Đã tạo thư mục mẫu gồm 3 file Trạm! Bấm vào từng thẻ để mở sửa.', 'ok');
+
+  } catch (err) {
+
+    toast('Lỗi tạo file mẫu: ' + err.message, 'err');
+
+  }
+
+}
+
+ 
+
+/* =====================================================================
+
+   OPEN FILE & PARSE ROWS
+
+===================================================================== */
+
+async function openFile(fileId) {
+
+  flushAllSaves();
+
+  const file = state.files.find(f => String(f.id) === String(fileId));
+
+  if (!file) return;
+
+  state.view = 'file';
+
+  state.curFile = file;
+
+  state.selectedRows.clear();
+
+  state.search = '';
+
+  state.filter = 'all';
+
+  renderFileList();
+
+ 
+
+  $('mainArea').innerHTML = `<div class="card" style="padding:48px;text-align:center;color:var(--muted)">Đang tải dữ liệu file <b>${esc(file.name)}</b>...</div>`;
+
+ 
+
+  try {
+
+    let buf;
+
+    if (state.mode === 'cloud') {
+
+      const { data, error } = await state.sb.storage.from('excel').download(file.path);
+
+      if (error) throw error;
+
+      buf = await data.arrayBuffer();
+
+    } else {
+
+      buf = await idbGet(file.id);
+
+      if (!buf) {
+
+        $('mainArea').innerHTML = `<div class="card" style="padding:38px;text-align:center">
+
+          <p class="alert alert-warn" style="display:inline-block">Không tìm thấy dữ liệu nhị phân của file trên trình duyệt này. Vui lòng tải lại file Excel.</p>
+
+          <div style="margin-top:12px"><button class="btn btn-danger btn-sm" onclick="deleteCurrentFile()">Xóa mục này</button></div>
+
+        </div>`;
+
+        return;
+
+      }
+
+    }
+
+ 
+
+    const wb = new ExcelJS.Workbook();
+
+    await wb.xlsx.load(buf);
+
+    state.wb = wb;
+
+    state.rawBuf = buf;
+
+ 
+
+    const ws = wb.getWorksheet(file.sheet) || wb.worksheets[0];
+
+    if (!ws) throw new Error('Không tìm thấy sheet: ' + file.sheet);
+
+ 
+
+    const hr = file.header_row || 8;
+
+    const sCol = (file.status_col || 'K').toUpperCase();
+
+    const nCol = (file.note_col || 'L').toUpperCase();
+
+    const sIdx = colNum(sCol);
+
+    const nIdx = colNum(nCol);
+
+    const visCols = Array.isArray(file.visible_cols) && file.visible_cols.length ? file.visible_cols : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+ 
+
+    // Headers
+
+    const headers = {};
+
+    const hRow = ws.getRow(hr);
+
+    const allColLetters = [...new Set([...visCols, sCol, nCol])];
+
+    allColLetters.forEach(l => {
+
+      headers[l] = cellTextOf(hRow.getCell(colNum(l))).trim() || `Cột ${l}`;
+
+    });
+
+    state.headers = headers;
+
+ 
+
+    // Load saved entries
+
+    let entryMap = {};
+
+    if (state.mode === 'cloud') {
+
+      const { data } = await state.sb.from('entries').select('*').eq('file_id', file.id);
+
+      (data || []).forEach(e => { entryMap[e.excel_row] = e; });
+
+    } else {
+
+      entryMap = getDemoEntries(file.id);
+
+    }
+
+ 
+
+    // Build rows from worksheet
+
+    const rows = [];
+
+    const seenRows = new Set();
+
+    for (let r = hr + 1; r <= ws.rowCount; r++) {
+
+      const row = ws.getRow(r);
+
+      const cells = {};
+
+      let hasAny = false;
+
+      allColLetters.forEach(l => {
+
+        const val = cellTextOf(row.getCell(colNum(l)));
+
+        cells[l] = val;
+
+        if (val.trim() !== '') hasAny = true;
+
+      });
+
+      const ent = entryMap[r];
+
+      if (ent?.deleted) continue;
+
+      if (!hasAny && !ent) continue;
+
+ 
+
+      const overrides = ent?.overrides && typeof ent.overrides === 'object' ? { ...ent.overrides } : {};
+
+      Object.keys(overrides).forEach(k => { cells[k] = overrides[k]; });
+
+ 
+
+      rows.push({
+
+        excelRow: r,
+
+        cells,
+
+        statusVal: ent ? (ent.status_val ?? '') : cellTextOf(row.getCell(sIdx)),
+
+        noteVal: ent ? (ent.note_val ?? '') : cellTextOf(row.getCell(nIdx)),
+
+        confirmed: Boolean(ent?.confirmed),
+
+        assigned: Boolean(ent?.assigned),
+
+        overrides,
+
+        dirty: false
+
+      });
+
+      seenRows.add(r);
+
+    }
+
+ 
+
+    // Also include any newly added rows saved only in entries
+
+    Object.keys(entryMap).forEach(rk => {
+
+      const r = Number(rk);
+
+      if (seenRows.has(r) || r <= hr) return;
+
+      const ent = entryMap[rk];
+
+      if (ent?.deleted) return;
+
+      const overrides = ent?.overrides && typeof ent.overrides === 'object' ? { ...ent.overrides } : {};
+
+      const cells = {};
+
+      allColLetters.forEach(l => { cells[l] = overrides[l] ?? ''; });
+
+      rows.push({
+
+        excelRow: r,
+
+        cells,
+
+        statusVal: ent.status_val ?? '',
+
+        noteVal: ent.note_val ?? '',
+
+        confirmed: Boolean(ent.confirmed),
+
+        assigned: Boolean(ent.assigned),
+
+        overrides,
+
+        dirty: false,
+
+        isNew: true
+
+      });
+
+    });
+
+ 
+
+    rows.sort((a, b) => a.excelRow - b.excelRow);
+
+    state.rows = rows;
+
+    setSaveState('saved', '✓ Đã đồng bộ');
+
+    renderFileWorkspace();
+
+  } catch (err) {
+
+    console.error(err);
+
+    $('mainArea').innerHTML = `<div class="card" style="padding:28px"><div class="alert alert-danger">Không thể mở file: ${esc(err.message || err)}</div></div>`;
+
+    setSaveState('error', 'Lỗi mở file');
+
+  }
+
+}
+
+ 
+
+/* =====================================================================
+
+   RENDER WELCOME & WORKSPACE
+
+===================================================================== */
+
+function renderWelcome() {
+
+  state.view = 'file';
+
+  $('mainArea').innerHTML = `
+
+    <div class="welcome">
+
+      <div class="welcome-icon">
+
+        <svg class="svg-ico" style="width:30px;height:30px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+
+      </div>
+
+      <h2>Bắt đầu với file Excel đầu tiên</h2>
+
+      <p>Tải lên file <b>.xlsx</b> hoặc <b>.xls</b> để xem, tìm kiếm, chỉnh sửa trực tiếp trên web, gửi duyệt và xuất lại file Excel giữ nguyên định dạng.</p>
+
+      <div class="row" style="justify-content:center">
+
+        <button class="btn btn-soft" onclick="openFolderModal()">+ Tạo thư mục</button>
+
+        <button class="btn" onclick="triggerUpload(null)">+ Tải 1 hoặc nhiều file Excel</button>
+
+        ${state.mode === 'demo' ? '<button class="btn btn-ghost" onclick="createSampleFile()">Tạo thư mục mẫu (3 Trạm)</button>' : ''}
+
+      </div>
+
+    </div>`;
+
+}
+
+ 
+
+function getFilteredRows() {
+
+  const q = state.search.trim().toLowerCase();
+
+  return state.rows.filter(r => {
+
+    if (state.filter === 'filled' && !r.statusVal.trim()) return false;
+
+    if (state.filter === 'empty' && r.statusVal.trim()) return false;
+
+    if (state.filter === 'confirmed' && !r.confirmed) return false;
+
+    if (state.filter === 'unconfirmed' && r.confirmed) return false;
+
+    if (state.filter === 'assigned' && !r.assigned) return false;
+
+ 
+
+    if (!q) return true;
+
+    const hay = [
+
+      String(r.excelRow),
+
+      r.statusVal,
+
+      r.noteVal,
+
+      ...Object.values(r.cells || {})
+
+    ].join(' ').toLowerCase();
+
+    return hay.includes(q);
+
+  });
+
+}
+
+ 
+
+function computeStats() {
+
+  const total = state.rows.length;
+
+  const filled = state.rows.filter(r => r.statusVal.trim()).length;
+
+  const empty = total - filled;
+
+  const confirmed = state.rows.filter(r => r.confirmed).length;
+
+  const assigned = state.rows.filter(r => r.assigned).length;
+
+  const pct = total ? Math.round((filled / total) * 100) : 0;
+
+  return { total, filled, empty, confirmed, assigned, pct };
+
+}
+
+ 
+
+function renderFileWorkspace() {
+
+  const f = state.curFile;
+
+  if (!f) return renderWelcome();
+
+  const sCol = (f.status_col || 'K').toUpperCase();
+
+  const nCol = (f.note_col || 'L').toUpperCase();
+
+  const visCols = (Array.isArray(f.visible_cols) && f.visible_cols.length ? f.visible_cols : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
+
+    .filter(c => c !== sCol && c !== nCol);
+
+  const locked = isFileLocked();
+
+  const stats = computeStats();
+
+ 
+
+  $('mainArea').innerHTML = `
+
+    <!-- File Header -->
+
+    <div class="card file-header">
+
+      <div style="min-width:0">
+
+        <div class="file-title">
+
+          <h1>${esc(f.name)}</h1>
+
+          <span class="tag tag-${f.state || 'draft'}">${FILE_STATE_LABEL[f.state] || 'Nháp'}</span>
+
+        </div>
+
+        ${f.original_name && f.original_name !== f.name ? `<div class="orig-file-note">File gốc: ${esc(f.original_name)}</div>` : ''}
+
+        <div class="file-meta">
+
+          ${isAdmin() && state.folderSchemaOk ? `
+
+            <span>Thư mục:
+
+              <select class="select select-sm" style="padding:2px 6px;font-size:11.5px;margin-left:3px" onchange="moveFileToFolder(${JSON.stringify(f.id).replace(/"/g, '&quot;')}, this.value)">
+
+                ${folderOptionsHtml(f.folder_id)}
+
+              </select>
+
+            </span>` : ''}
+
+          <span>Sheet: <b>${esc(f.sheet)}</b></span>
+
+          <span>Dòng tiêu đề: <b>${f.header_row || 8}</b> (dữ liệu từ dòng <b>${(f.header_row || 8) + 1}</b>)</span>
+
+          <span>Trạng thái: <b>Cột ${sCol}</b></span>
+
+          <span>Ghi chú: <b>Cột ${nCol}</b></span>
+
+          ${locked ? '<span style="color:var(--warn-text);font-weight:600">• Đang khóa chỉnh sửa</span>' : '<span style="color:var(--success-text);font-weight:600">• Đang mở chỉnh sửa trên web</span>'}
+
+        </div>
+
+      </div>
+
+ 
+
+      <div class="row">
+
+        ${isAdmin() ? `<button class="btn btn-ghost btn-sm" onclick="openEditCurrentConfig()">⚙ Cấu hình cột</button>` : ''}
+
+        <button class="btn btn-ghost btn-sm" onclick="toggleFullscreen()">
+
+          ${state.fullscreen ? 'Thu gọn' : '⛶ Toàn màn hình'}
+
+        </button>
+
+        <button class="btn btn-dark btn-sm" onclick="exportExcel()">
+
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+          Xuất Excel (.xlsx)
+
+        </button>
+
+        ${isAdmin() ? `<button class="btn btn-danger btn-sm btn-icon" title="Xóa file" onclick="deleteCurrentFile()">
+
+          <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+
+        </button>` : ''}
+
+      </div>
+
+    </div>
+
+ 
+
+    ${f.review_note && f.state === 'changes_requested' ? `
+
+      <div class="alert alert-danger" style="font-size:13px">
+
+        <b>Admin yêu cầu chỉnh sửa:</b> ${esc(f.review_note)}
+
+      </div>` : ''}
+
+ 
+
+    ${f.state === 'approved' ? `
+
+      <div class="approved-banner">
+
+        <div>
+
+          <b>✓ File đã được duyệt hoàn tất!</b>
+
+          <div style="font-size:12px;opacity:.85">${isAdmin() ? 'Bạn có thể tải file Excel kết quả về máy ngay bên cạnh.' : 'Admin đã kiểm tra và phê duyệt file này.'}</div>
+
+        </div>
+
+        ${isAdmin() ? `<button class="btn btn-success btn-sm" onclick="exportExcel()">
+
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+          Tải file đã duyệt (.xlsx)
+
+        </button>` : ''}
+
+      </div>` : ''}
+
+ 
+
+    <!-- Stats -->
+
+    <div class="stats-grid" id="statsGrid">
+
+      ${renderStatsCardsHtml(stats)}
+
+    </div>
+
+ 
+
+    <!-- Progress -->
+
+    <div class="card progress-wrap" id="progressWrap">
+
+      ${renderProgressHtml(stats)}
+
+    </div>
+
+ 
+
+    <!-- Toolbar -->
+
+    <div class="card toolbar">
+
+      <div class="toolbar-row">
+
+        <div class="search-box">
+
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+
+          <input id="searchInput" class="input input-sm" type="text" placeholder="Tìm mã linh kiện, tên, model, ghi chú..." value="${esc(state.search)}" oninput="onSearchInput(this.value)">
+
+        </div>
+
+ 
+
+        <div class="spacer"></div>
+
+ 
+
+        ${isAdmin() ? `
+
+          <label class="switch-label ${state.editAllCols ? 'on' : ''}" title="Cho phép sửa trực tiếp tất cả các cột trên web">
+
+            <input type="checkbox" ${state.editAllCols ? 'checked' : ''} onchange="toggleEditAllCols(this.checked)">
+
+            Sửa tất cả cột
+
+          </label>
+
+          <button class="btn btn-soft btn-sm" onclick="addNewRow()">+ Thêm dòng</button>
+
+        ` : ''}
+
+ 
+
+        <button class="btn btn-ghost btn-sm" onclick="toggleDensity()" title="Đổi khoảng cách dòng">
+
+          ${state.density === 'compact' ? '↕ Gọn' : '↕ Thoáng'}
+
+        </button>
+
+      </div>
+
+ 
+
+      <div class="toolbar-row">
+
+        <div class="filter-pills" id="filterPills">
+
+          ${renderFilterPillsHtml(stats)}
+
+        </div>
+
+      </div>
+
+ 
+
+      <div id="bulkBar" class="bulk-bar ${state.selectedRows.size ? '' : 'hide'}">
+
+        ${renderBulkBarHtml()}
+
+      </div>
+
+    </div>
+
+ 
+
+    <!-- Editable Table -->
+
+    <div class="card table-card ${state.density === 'compact' ? 'density-compact' : ''}">
+
+      <div class="table-wrap" id="tableWrap">
+
+        <table class="grid">
+
+          <thead>
+
+            <tr>
+
+              <th class="col-check"><input type="checkbox" id="selectAllCb" onchange="toggleSelectAllVisible(this.checked)"></th>
+
+              <th class="col-rownum">Dòng</th>
+
+              ${visCols.map(l => `<th><span class="col-let">${l}</span><br>${esc(state.headers[l] || l)}</th>`).join('')}
+
+              <th class="col-edit-head"><span class="col-let">${sCol}</span><br>${esc(state.headers[sCol] || 'Trạng thái')}</th>
+
+              <th class="col-edit-head"><span class="col-let">${nCol}</span><br>${esc(state.headers[nCol] || 'Ghi chú')}</th>
+
+              <th class="col-edit-head" style="text-align:center">Xác nhận</th>
+
+              ${isAdmin() && state.editAllCols ? '<th style="width:42px;text-align:center">Xóa</th>' : ''}
+
+            </tr>
+
+          </thead>
+
+          <tbody id="tableBody"></tbody>
+
+        </table>
+
+      </div>
+
+      <div class="table-foot">
+
+        <span id="rowCountText"></span>
+
+        <span>Gợi ý: Ô có thể nhập trực tiếp • Bấm <b>Enter</b> để xuống dòng tiếp theo • Tự động lưu sau 0.4 giây</span>
+
+      </div>
+
+    </div>
+
+ 
+
+    <!-- Workflow Review Bar -->
+
+    <div class="card review-bar">
+
+      ${!isAdmin() ? `
+
+        <div>
+
+          <b style="font-size:13.5px">Hoàn tất &amp; gửi duyệt</b>
+
+          <div class="muted" style="font-size:12px">
+
+            ${locked ? 'File đã gửi duyệt hoặc đã được duyệt nên tạm khóa chỉnh sửa.' : 'Sau khi cập nhật trạng thái & ghi chú, gửi để Admin kiểm tra.'}
+
+          </div>
+
+        </div>
+
+        <div class="spacer"></div>
+
+        <button class="btn" ${locked ? 'disabled' : ''} onclick="submitForReview()">
+
+          <svg class="svg-ico" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+
+          Gửi Admin duyệt
+
+        </button>
+
+      ` : `
+
+        <div>
+
+          <b style="font-size:13.5px">Kiểm duyệt file</b>
+
+          <div class="muted" style="font-size:12px">Phê duyệt hoặc gửi yêu cầu chỉnh sửa kèm lý do.</div>
+
+        </div>
+
+        <input id="reviewReason" class="input input-sm reason-input" type="text" placeholder="Nhập lý do nếu yêu cầu chỉnh sửa..." value="${esc(f.review_note || '')}">
+
+        <button class="btn btn-warn btn-sm" onclick="adminReview('changes_requested')">Yêu cầu chỉnh sửa</button>
+
+        <button class="btn btn-success btn-sm" onclick="adminReview('approved')">✓ Duyệt hoàn tất</button>
+
+        ${f.state === 'approved' ? `<button class="btn btn-dark btn-sm" onclick="exportExcel()">↓ Tải file về máy</button>` : ''}
+
+      `}
+
+    </div>
+
+  `;
+
+ 
+
+  renderTableRows();
+
+}
+
+ 
+
+function renderStatsCardsHtml(s) {
+
+  return `
+
+    <div class="card stat"><span class="stat-label">Tổng số dòng</span><span class="stat-val mono">${s.total}</span></div>
+
+    <div class="card stat"><span class="stat-label">Đã điền trạng thái</span><span class="stat-val blue mono">${s.filled}</span></div>
+
+    <div class="card stat"><span class="stat-label">Chưa xử lý</span><span class="stat-val amber mono">${s.empty}</span></div>
+
+    <div class="card stat"><span class="stat-label">Đã xác nhận</span><span class="stat-val green mono">${s.confirmed}</span></div>
+
+    <div class="card stat"><span class="stat-label">Đã giao việc</span><span class="stat-val mono" style="color:#4f46e5">${s.assigned}</span></div>
+
+  `;
+
+}
+
+ 
+
+function renderProgressHtml(s) {
+
+  return `
+
+    <span style="font-size:12px;font-weight:700;color:var(--text-2);white-space:nowrap">Tiến độ hoàn thành</span>
+
+    <div class="progress-bar"><div class="progress-fill" style="width:${s.pct}%"></div></div>
+
+    <b class="mono" style="font-size:13px;color:var(--primary)">${s.pct}%</b>
+
+  `;
+
+}
+
+ 
+
+function renderFilterPillsHtml(s) {
+
+  const pills = [
+
+    ['all', `Tất cả (${s.total})`],
+
+    ['empty', `Chưa điền trạng thái (${s.empty})`],
+
+    ['filled', `Đã điền (${s.filled})`],
+
+    ['confirmed', `Đã xác nhận (${s.confirmed})`],
+
+    ['unconfirmed', `Chưa xác nhận (${s.total - s.confirmed})`],
+
+    ['assigned', `Đã giao (${s.assigned})`]
+
+  ];
+
+  return pills.map(([k, label]) => `<button type="button" class="fpill ${state.filter === k ? 'on' : ''}" onclick="setFilter('${k}')">${label}</button>`).join('');
+
+}
+
+ 
+
+function renderBulkBarHtml() {
+
+  const n = state.selectedRows.size;
+
+  if (!n) return '';
+
+  return `
+
+    <b>Đã chọn ${n} dòng</b>
+
+    <select id="bulkStatusVal" class="select select-sm" style="width:130px">${buildSelectOptionsHtml(STATUS_OPTIONS, '', '--Cột K--')}</select>
+
+    <button type="button" class="btn btn-sm" onclick="applyBulkStatus()">Áp dụng K</button>
+
+    <select id="bulkNoteVal" class="select select-sm" style="width:155px">${buildSelectOptionsHtml(NOTE_OPTIONS, '', '--Cột L--')}</select>
+
+    <button type="button" class="btn btn-sm" onclick="applyBulkNote()">Áp dụng L</button>
+
+    <button type="button" class="btn btn-ghost btn-sm" onclick="applyBulkConfirm(true)">✓ Xác nhận</button>
+
+    <button type="button" class="btn btn-ghost btn-sm" onclick="applyBulkConfirm(false)">Bỏ xác nhận</button>
+
+    ${isAdmin() ? `<button type="button" class="btn btn-soft btn-sm" onclick="applyBulkAssign(true)">Giao việc</button>` : ''}
+
+    <button type="button" class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="clearSelection()">Bỏ chọn</button>
+
+  `;
+
+}
+
+ 
+
+function updateStatsOnly() {
+
+  const s = computeStats();
+
+  const sg = $('statsGrid'); if (sg) sg.innerHTML = renderStatsCardsHtml(s);
+
+  const pw = $('progressWrap'); if (pw) pw.innerHTML = renderProgressHtml(s);
+
+  const fp = $('filterPills'); if (fp) fp.innerHTML = renderFilterPillsHtml(s);
+
+}
+
+ 
+
+function renderTableRows() {
+
+  const f = state.curFile;
+
+  if (!f) return;
+
+  const sCol = (f.status_col || 'K').toUpperCase();
+
+  const nCol = (f.note_col || 'L').toUpperCase();
+
+  const visCols = (Array.isArray(f.visible_cols) && f.visible_cols.length ? f.visible_cols : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
+
+    .filter(c => c !== sCol && c !== nCol);
+
+  const locked = isFileLocked();
+
+  const canEditGeneric = isAdmin() && state.editAllCols;
+
+  const filtered = getFilteredRows();
+
+ 
+
+  const tbody = $('tableBody');
+
+  if (!filtered.length) {
+
+    const span = visCols.length + 5 + (canEditGeneric ? 1 : 0);
+
+    tbody.innerHTML = `<tr><td colspan="${span}" style="text-align:center;padding:38px;color:var(--muted)">Không có dòng dữ liệu nào phù hợp bộ lọc.</td></tr>`;
+
+  } else {
+
+    tbody.innerHTML = filtered.map((r, idx) => {
+
+      const checked = state.selectedRows.has(r.excelRow);
+
+      return `
+
+        <tr data-row="${r.excelRow}" class="${checked ? 'row-selected' : ''} ${r.dirty ? 'row-dirty' : ''}">
+
+          <td class="col-check"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRowSelect(${r.excelRow}, this.checked)"></td>
+
+          <td class="col-rownum" title="${r.assigned ? 'Đã giao việc' : 'Dòng Excel ' + r.excelRow}">${r.excelRow}${r.assigned ? '<span style="color:#4f46e5;margin-left:2px">•</span>' : ''}</td>
+
+          ${visCols.map(l => {
+
+            const val = r.cells[l] ?? '';
+
+            if (canEditGeneric) {
+
+              return `<td><input class="cell-input generic-cell" data-row="${r.excelRow}" data-col="${l}" data-idx="${idx}" value="${esc(val)}" oninput="onCellEdit(${r.excelRow}, '${l}', this.value)" onkeydown="onCellKey(event, this)"></td>`;
+
+            }
+
+            return `<td>${val !== '' ? `<span class="cell-text">${esc(val)}</span>` : '<span class="cell-empty">—</span>'}</td>`;
+
+          }).join('')}
+
+          <td>
+
+            ${locked
+
+              ? (r.statusVal ? `<span class="tag ${r.statusVal === 'Tốt' ? 'tag-approved' : (r.statusVal === 'Hư' ? 'tag-changes_requested' : 'tag-draft')}">${esc(r.statusVal)}</span>` : '<span class="cell-empty">—</span>')
+
+              : `<select class="cell-input status-cell ${valueToneClass(r.statusVal)}" data-row="${r.excelRow}" data-field="status" data-idx="${idx}" onchange="onFieldEdit(${r.excelRow}, 'statusVal', this.value, this)">${buildSelectOptionsHtml(STATUS_OPTIONS, r.statusVal, '--Select--')}</select>`}
+
+          </td>
+
+          <td>
+
+            ${locked
+
+              ? (r.noteVal ? `<span class="tag ${r.noteVal === 'OK' ? 'tag-approved' : (r.noteVal === 'Không Có Hàng' ? 'tag-submitted' : 'tag-draft')}">${esc(r.noteVal)}</span>` : '<span class="cell-empty">—</span>')
+
+              : `<select class="cell-input note-cell ${valueToneClass(r.noteVal)}" data-row="${r.excelRow}" data-field="note" data-idx="${idx}" onchange="onFieldEdit(${r.excelRow}, 'noteVal', this.value, this)">${buildSelectOptionsHtml(NOTE_OPTIONS, r.noteVal, '--Select--')}</select>`}
+
+          </td>
+
+          <td style="text-align:center">
+
+            <label class="confirm-wrap">
+
+              <input type="checkbox" ${r.confirmed ? 'checked' : ''} ${locked ? 'disabled' : ''} onchange="onFieldEdit(${r.excelRow}, 'confirmed', this.checked)">
+
+              <span>${r.confirmed ? 'Xong' : ''}</span>
+
+            </label>
+
+          </td>
+
+          ${canEditGeneric ? `<td style="text-align:center"><button type="button" class="row-del-btn" title="Xóa dòng ${r.excelRow}" onclick="deleteRow(${r.excelRow})">✕</button></td>` : ''}
+
+        </tr>`;
+
+    }).join('');
+
+  }
+
+ 
+
+  const allChecked = filtered.length > 0 && filtered.every(r => state.selectedRows.has(r.excelRow));
+
+  const sac = $('selectAllCb');
+
+  if (sac) sac.checked = allChecked;
+
+  const rct = $('rowCountText');
+
+  if (rct) rct.textContent = `Hiển thị ${filtered.length} / ${state.rows.length} dòng`;
+
+}
+
+ 
+
+/* =====================================================================
+
+   INLINE EDITING & AUTOSAVE
+
+===================================================================== */
+
+function getRowObj(excelRow) { return state.rows.find(r => r.excelRow === excelRow); }
+
+ 
+
+function onFieldEdit(excelRow, field, value, inputEl) {
+
+  const r = getRowObj(excelRow);
+
+  if (!r) return;
+
+  r[field] = value;
+
+  r.dirty = true;
+
+  if (inputEl && (field === 'statusVal' || field === 'noteVal')) {
+
+    inputEl.classList.remove('val-ok', 'val-bad', 'val-missing');
+
+    const tone = valueToneClass(value);
+
+    if (tone) inputEl.classList.add(tone);
+
+  }
+
+  const tr = document.querySelector(`tr[data-row="${excelRow}"]`);
+
+  if (tr) tr.classList.add('row-dirty');
+
+  if (field === 'confirmed') {
+
+    const span = tr?.querySelector('.confirm-wrap span');
+
+    if (span) span.textContent = value ? 'Xong' : '';
+
+  }
+
+  updateStatsOnly();
+
+  scheduleSaveRow(excelRow);
+
+}
+
+ 
+
+function onCellEdit(excelRow, colLetter, value) {
+
+  const r = getRowObj(excelRow);
+
+  if (!r) return;
+
+  r.cells[colLetter] = value;
+
+  r.overrides[colLetter] = value;
+
+  r.dirty = true;
+
+  const tr = document.querySelector(`tr[data-row="${excelRow}"]`);
+
+  if (tr) tr.classList.add('row-dirty');
+
+  scheduleSaveRow(excelRow);
+
+}
+
+ 
+
+function onCellKey(e, el) {
+
+  if (e.key !== 'Enter') return;
+
+  e.preventDefault();
+
+  const idx = parseInt(el.dataset.idx, 10);
+
+  const field = el.dataset.field;
+
+  const col = el.dataset.col;
+
+  const nextSel = field
+
+    ? `input[data-field="${field}"][data-idx="${idx + 1}"]`
+
+    : `input[data-col="${col}"][data-idx="${idx + 1}"]`;
+
+  const next = document.querySelector(nextSel);
+
+  if (next) { next.focus(); next.select?.(); }
+
+}
+
+ 
+
+function scheduleSaveRow(excelRow) {
+
+  setSaveState('saving', '⏳ Đang lưu...');
+
+  clearTimeout(state.saveTimers[excelRow]);
+
+  state.saveTimers[excelRow] = setTimeout(() => persistRow(excelRow), 400);
+
+}
+
+ 
+
+async function persistRow(excelRow) {
+
+  delete state.saveTimers[excelRow];
+
+  const r = getRowObj(excelRow);
+
+  const f = state.curFile;
+
+  if (!r || !f) return;
+
+ 
+
+  try {
+
+    if (state.mode === 'cloud') {
+
+      const payload = {
+
+        file_id: f.id,
+
+        excel_row: r.excelRow,
+
+        status_val: r.statusVal ?? '',
+
+        note_val: r.noteVal ?? '',
+
+        confirmed: Boolean(r.confirmed),
+
+        assigned: Boolean(r.assigned),
+
+        overrides: r.overrides || {},
+
+        updated_by: state.me.id,
+
+        updated_at: new Date().toISOString()
+
+      };
+
+      const { error } = await state.sb.from('entries').upsert(payload, { onConflict: 'file_id,excel_row' });
+
+      if (error) throw error;
+
+    } else {
+
+      const map = getDemoEntries(f.id);
+
+      map[r.excelRow] = {
+
+        status_val: r.statusVal ?? '',
+
+        note_val: r.noteVal ?? '',
+
+        confirmed: Boolean(r.confirmed),
+
+        assigned: Boolean(r.assigned),
+
+        overrides: r.overrides || {},
+
+        updated_at: new Date().toISOString()
+
+      };
+
+      saveDemoEntries(f.id, map);
+
+    }
+
+    r.dirty = false;
+
+    const tr = document.querySelector(`tr[data-row="${excelRow}"]`);
+
+    if (tr) tr.classList.remove('row-dirty');
+
+    if (!Object.keys(state.saveTimers).length) setSaveState('saved', '✓ Đã lưu');
+
+  } catch (err) {
+
+    console.error(err);
+
+    setSaveState('error', 'Lỗi lưu!');
+
+    toast('Lỗi lưu dòng ' + excelRow + ': ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+function flushAllSaves() {
+
+  Object.keys(state.saveTimers).forEach(rk => {
+
+    clearTimeout(state.saveTimers[rk]);
+
+    persistRow(Number(rk));
+
+  });
+
+}
+
+ 
+
+/* =====================================================================
+
+   ADD / DELETE ROWS & CONTROLS
+
+===================================================================== */
+
+function addNewRow() {
+
+  if (!state.curFile || !isAdmin()) return;
+
+  const maxRow = state.rows.reduce((m, r) => Math.max(m, r.excelRow), state.curFile.header_row || 8);
+
+  const newExcelRow = maxRow + 1;
+
+  const cells = {};
+
+  Object.keys(state.headers).forEach(l => cells[l] = '');
+
+  const r = {
+
+    excelRow: newExcelRow, cells, statusVal: '', noteVal: '',
+
+    confirmed: false, assigned: false, overrides: { ...cells }, dirty: true, isNew: true
+
+  };
+
+  state.rows.push(r);
+
+  state.editAllCols = true;
+
+  renderFileWorkspace();
+
+  persistRow(newExcelRow);
+
+  const wrap = $('tableWrap');
+
+  if (wrap) wrap.scrollTop = wrap.scrollHeight;
+
+  toast(`Đã thêm dòng ${newExcelRow}.`, 'ok');
+
+}
+
+ 
+
+async function deleteRow(excelRow) {
+
+  if (!confirm(`Xóa dòng ${excelRow} khỏi bảng dữ liệu?`)) return;
+
+  const f = state.curFile;
+
+  state.rows = state.rows.filter(r => r.excelRow !== excelRow);
+
+  state.selectedRows.delete(excelRow);
+
+  if (state.mode === 'cloud') {
+
+    await state.sb.from('entries').upsert({
+
+      file_id: f.id, excel_row: excelRow, deleted: true,
+
+      updated_by: state.me.id, updated_at: new Date().toISOString()
+
+    }, { onConflict: 'file_id,excel_row' });
+
+  } else {
+
+    const map = getDemoEntries(f.id);
+
+    map[excelRow] = { ...(map[excelRow] || {}), deleted: true, updated_at: new Date().toISOString() };
+
+    saveDemoEntries(f.id, map);
+
+  }
+
+  updateStatsOnly();
+
+  renderTableRows();
+
+  toast(`Đã xóa dòng ${excelRow}.`, 'info');
+
+}
+
+ 
+
+function onSearchInput(val) {
+
+  state.search = val;
+
+  renderTableRows();
+
+}
+
+ 
+
+function setFilter(val) {
+
+  state.filter = val;
+
+  updateStatsOnly();
+
+  renderTableRows();
+
+}
+
+ 
+
+function toggleEditAllCols(flag) {
+
+  state.editAllCols = flag;
+
+  renderFileWorkspace();
+
+  toast(flag ? 'Đã bật chế độ sửa tất cả cột trên web.' : 'Đã quay về chế độ chỉ sửa Status & Note.');
+
+}
+
+ 
+
+function toggleDensity() {
+
+  state.density = state.density === 'compact' ? 'comfortable' : 'compact';
+
+  localStorage.setItem(STORAGE_KEYS.DENSITY, state.density);
+
+  renderFileWorkspace();
+
+}
+
+ 
+
+function toggleFullscreen() {
+
+  state.fullscreen = !state.fullscreen;
+
+  $('appScreen').classList.toggle('fullscreen', state.fullscreen);
+
+  renderFileWorkspace();
+
+}
+
+ 
+
+/* =====================================================================
+
+   ROW SELECTION & BULK ACTIONS
+
+===================================================================== */
+
+function toggleRowSelect(excelRow, checked) {
+
+  if (checked) state.selectedRows.add(excelRow);
+
+  else state.selectedRows.delete(excelRow);
+
+  const tr = document.querySelector(`tr[data-row="${excelRow}"]`);
+
+  if (tr) tr.classList.toggle('row-selected', checked);
+
+  refreshBulkBar();
+
+}
+
+ 
+
+function toggleSelectAllVisible(checked) {
+
+  getFilteredRows().forEach(r => {
+
+    if (checked) state.selectedRows.add(r.excelRow);
+
+    else state.selectedRows.delete(r.excelRow);
+
+  });
+
+  renderTableRows();
+
+  refreshBulkBar();
+
+}
+
+ 
+
+function clearSelection() {
+
+  state.selectedRows.clear();
+
+  renderTableRows();
+
+  refreshBulkBar();
+
+}
+
+ 
+
+function refreshBulkBar() {
+
+  const bar = $('bulkBar');
+
+  if (!bar) return;
+
+  bar.innerHTML = renderBulkBarHtml();
+
+  bar.classList.toggle('hide', state.selectedRows.size === 0);
+
+}
+
+ 
+
+function applyBulkStatus() {
+
+  const val = $('bulkStatusVal')?.value ?? '';
+
+  if (!val) { toast('Chọn giá trị cột K (Tốt / Hư) trước nhé.', 'warn'); return; }
+
+  state.selectedRows.forEach(rn => {
+
+    const r = getRowObj(rn);
+
+    if (r) { r.statusVal = val; r.dirty = true; persistRow(rn); }
+
+  });
+
+  updateStatsOnly();
+
+  renderTableRows();
+
+  toast(`Đã cập nhật cột K = "${val}" cho ${state.selectedRows.size} dòng.`, 'ok');
+
+}
+
+ 
+
+function applyBulkNote() {
+
+  const val = $('bulkNoteVal')?.value ?? '';
+
+  if (!val) { toast('Chọn giá trị cột L (OK / Không có hàng) trước nhé.', 'warn'); return; }
+
+  state.selectedRows.forEach(rn => {
+
+    const r = getRowObj(rn);
+
+    if (r) { r.noteVal = val; r.dirty = true; persistRow(rn); }
+
+  });
+
+  updateStatsOnly();
+
+  renderTableRows();
+
+  toast(`Đã cập nhật cột L = "${val}" cho ${state.selectedRows.size} dòng.`, 'ok');
+
+}
+
+ 
+
+function applyBulkConfirm(flag) {
+
+  state.selectedRows.forEach(rn => {
+
+    const r = getRowObj(rn);
+
+    if (r) { r.confirmed = flag; r.dirty = true; persistRow(rn); }
+
+  });
+
+  updateStatsOnly();
+
+  renderTableRows();
+
+  toast(`Đã ${flag ? 'xác nhận' : 'bỏ xác nhận'} ${state.selectedRows.size} dòng.`, 'ok');
+
+}
+
+ 
+
+function applyBulkAssign(flag) {
+
+  state.selectedRows.forEach(rn => {
+
+    const r = getRowObj(rn);
+
+    if (r) { r.assigned = flag; r.dirty = true; persistRow(rn); }
+
+  });
+
+  updateStatsOnly();
+
+  renderTableRows();
+
+  toast(`Đã giao việc ${state.selectedRows.size} dòng.`, 'ok');
+
+}
+
+ 
+
+/* =====================================================================
+
+   WORKFLOW: SUBMIT / REVIEW / DELETE FILE
+
+===================================================================== */
+
+async function updateFileState(patch) {
+
+  const f = state.curFile;
+
+  if (state.mode === 'cloud') {
+
+    const { error } = await state.sb.from('files').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', f.id);
+
+    if (error) throw error;
+
+  } else {
+
+    const list = getDemoMeta();
+
+    const idx = list.findIndex(x => x.id === f.id);
+
+    if (idx >= 0) {
+
+      list[idx] = { ...list[idx], ...patch, updated_at: new Date().toISOString() };
+
+      saveDemoMeta(list);
+
+    }
+
+  }
+
+  state.curFile = { ...f, ...patch };
+
+  await loadFiles();
+
+  renderFileWorkspace();
+
+}
+
+ 
+
+async function submitForReview() {
+
+  flushAllSaves();
+
+  try {
+
+    await updateFileState({ state: 'submitted' });
+
+    await addNotification('admin', `Nhân viên đã gửi duyệt file: ${state.curFile.name}`, state.curFile.id);
+
+    toast('Đã gửi file để Admin duyệt!', 'ok');
+
+  } catch (err) {
+
+    toast('Lỗi gửi duyệt: ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+async function adminReview(newState) {
+
+  const reason = ($('reviewReason')?.value || '').trim();
+
+  if (newState === 'changes_requested' && !reason) {
+
+    toast('Vui lòng nhập lý do yêu cầu chỉnh sửa.', 'warn');
+
+    $('reviewReason')?.focus();
+
+    return;
+
+  }
+
+  try {
+
+    await updateFileState({ state: newState, review_note: reason });
+
+    const msg = newState === 'approved'
+
+      ? `Admin đã DUYỆT file: ${state.curFile.name}`
+
+      : `Admin yêu cầu sửa file "${state.curFile.name}": ${reason}`;
+
+    await addNotification('member', msg, state.curFile.id);
+
+    toast(newState === 'approved' ? 'Đã phê duyệt file!' : 'Đã gửi yêu cầu chỉnh sửa!', 'ok');
+
+  } catch (err) {
+
+    toast('Lỗi duyệt file: ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+async function deleteCurrentFile() {
+
+  const f = state.curFile;
+
+  if (!f || !confirm(`Bạn chắc chắn muốn xóa file "${f.name}"? Thao tác này không thể hoàn tác.`)) return;
+
+  try {
+
+    if (state.mode === 'cloud') {
+
+      await state.sb.from('files').delete().eq('id', f.id);
+
+      if (f.path) await state.sb.storage.from('excel').remove([f.path]);
+
+    } else {
+
+      saveDemoMeta(getDemoMeta().filter(x => x.id !== f.id));
+
+      localStorage.removeItem(getDemoEntriesKey(f.id));
+
+      await idbDel(f.id);
+
+    }
+
+    state.curFile = null;
+
+    state.wb = null;
+
+    state.rows = [];
+
+    await loadFiles();
+
+    if (state.files.length) await openFile(state.files[0].id);
+
+    else renderWelcome();
+
+    toast('Đã xóa file.', 'info');
+
+  } catch (err) {
+
+    toast('Lỗi xóa file: ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+/* =====================================================================
+
+   EXPORT EXCEL (Preserves original styles via ExcelJS)
+
+===================================================================== */
+
+async function exportExcel() {
+
+  const f = state.curFile;
+
+  if (!f || !state.rawBuf) return;
+
+  flushAllSaves();
+
+ 
+
+  try {
+
+    setSaveState('saving', 'Đang tạo Excel...');
+
+    const wb = new ExcelJS.Workbook();
+
+    await wb.xlsx.load(state.rawBuf);
+
+    const ws = wb.getWorksheet(f.sheet) || wb.worksheets[0];
+
+    const sIdx = colNum(f.status_col || 'K');
+
+    const nIdx = colNum(f.note_col || 'L');
+
+ 
+
+    // Clear rows marked deleted in entries
+
+    let entryMap = {};
+
+    if (state.mode === 'cloud') {
+
+      const { data } = await state.sb.from('entries').select('excel_row,deleted').eq('file_id', f.id).eq('deleted', true);
+
+      (data || []).forEach(e => { entryMap[e.excel_row] = e; });
+
+    } else {
+
+      entryMap = getDemoEntries(f.id);
+
+    }
+
+    Object.keys(entryMap).forEach(rk => {
+
+      if (entryMap[rk]?.deleted) {
+
+        const rn = Number(rk);
+
+        if (rn <= ws.rowCount) {
+
+          const delRow = ws.getRow(rn);
+
+          delRow.values = [];
+
+          delRow.commit();
+
+        }
+
+      }
+
+    });
+
+ 
+
+    for (const r of state.rows) {
+
+      const row = ws.getRow(r.excelRow);
+
+      // Apply generic cell overrides (Admin edits)
+
+      if (r.overrides) {
+
+        Object.entries(r.overrides).forEach(([colL, val]) => {
+
+          row.getCell(colNum(colL)).value = val;
+
+        });
+
+      }
+
+      // Always apply status & note columns
+
+      row.getCell(sIdx).value = r.statusVal ?? '';
+
+      row.getCell(nIdx).value = r.noteVal ?? '';
+
+      row.commit();
+
+    }
+
+ 
+
+    const outBuf = await wb.xlsx.writeBuffer();
+
+    const blob = new Blob([outBuf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+    const a = document.createElement('a');
+
+    a.href = URL.createObjectURL(blob);
+
+    a.download = f.name.replace(/\.xlsx?$/i, '') + '_da_cap_nhat.xlsx';
+
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+
+    setSaveState('saved', '✓ Đã xuất Excel');
+
+    toast('Đã xuất file Excel giữ nguyên định dạng!', 'ok');
+
+  } catch (err) {
+
+    console.error(err);
+
+    setSaveState('error', 'Lỗi xuất file');
+
+    toast('Lỗi xuất file Excel: ' + (err.message || err), 'err');
+
+  }
+
+}
+
+ 
+
+/* =====================================================================
+
+   ADMIN: USERS MANAGEMENT (Cloud Mode)
+
+===================================================================== */
+
+async function openUsersView() {
+
+  if (state.mode !== 'cloud' || !isAdmin()) return;
+
+  state.view = 'users';
+
+  renderFileList();
+
+  $('mainArea').innerHTML = `<div class="card" style="padding:32px;text-align:center;color:var(--muted)">Đang tải danh sách tài khoản...</div>`;
+
+  const { data, error } = await state.sb.from('profiles').select('*').order('email');
+
+  if (error) {
+
+    $('mainArea').innerHTML = `<div class="card" style="padding:20px"><div class="alert alert-danger">${esc(error.message)}</div></div>`;
+
+    return;
+
+  }
+
+ 
+
+  $('mainArea').innerHTML = `
+
+    <div class="card" style="padding:20px">
+
+      <div class="row" style="justify-content:space-between;margin-bottom:14px">
+
+        <h2 style="margin:0;font-size:18px">Quản lý tài khoản</h2>
+
+        <button class="btn btn-ghost btn-sm" onclick="showActiveOrWelcome()">← Quay lại bảng Excel</button>
+
+      </div>
+
+      <div class="row" style="align-items:flex-end">
+
+        <label class="field" style="flex:1;min-width:200px">Email nhân viên
+
+          <input id="newUserEmail" class="input" type="email" placeholder="nhanvien@congty.com">
+
+        </label>
+
+        <label class="field" style="min-width:180px">Mật khẩu (≥ 6 ký tự)
+
+          <input id="newUserPass" class="input" type="text" placeholder="123456">
+
+        </label>
+
+        <label class="field" style="min-width:140px">Quyền
+
+          <select id="newUserRole" class="select">
+
+            <option value="member">Nhân viên</option>
+
+            <option value="admin">Admin</option>
+
+          </select>
+
+        </label>
+
+        <button class="btn" onclick="createUserAccount()">+ Tạo tài khoản</button>
+
+      </div>
+
+      <div id="userMsg" class="alert hide" style="margin-top:12px"></div>
+
+    </div>
+
+ 
+
+    <div class="card" style="overflow:hidden">
+
+      <table class="users-table">
+
+        <thead><tr><th>Email</th><th>Vai trò</th><th>Mật khẩu</th><th>Ngày tạo</th></tr></thead>
+
+        <tbody>
+
+          ${(data || []).map(u => `
+
+            <tr>
+
+              <td><b>${esc(u.email)}</b> ${u.id === state.me.id ? '<span class="tag tag-approved" style="margin-left:6px">Bạn</span>' : ''}</td>
+
+              <td>
+
+                <select class="select select-sm" ${u.id === state.me.id ? 'disabled' : ''} onchange="changeUserRole('${esc(u.id)}', this.value)">
+
+                  <option value="member" ${u.role === 'member' ? 'selected' : ''}>Nhân viên</option>
+
+                  <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+
+                </select>
+
+              </td>
+
+              <td>
+
+                ${u.id === state.me.id
+
+                  ? `<button type="button" class="btn btn-soft btn-sm" onclick="openPasswordModal(false)">🔑 Đổi mật khẩu</button>`
+
+                  : `<button type="button" class="btn btn-ghost btn-sm" onclick="sendResetLinkForUser('${esc(u.email)}')">✉ Gửi link đặt lại</button>`}
+
+              </td>
+
+              <td class="muted">${u.created_at ? formatDateTime(u.created_at) : '—'}</td>
+
+            </tr>`).join('')}
+
+        </tbody>
+
+      </table>
+
+      <div class="muted" style="font-size:11.5px;padding:10px 14px;background:var(--surface-2);border-top:1px solid var(--border)">
+
+        • Bạn có thể đổi trực tiếp mật khẩu của <b>tài khoản Admin đang đăng nhập</b> bằng nút <b>Đổi mật khẩu</b>.<br>
+
+        • Với tài khoản nhân viên, vì lý do bảo mật của Supabase, nút <b>Gửi link đặt lại</b> sẽ gửi email để nhân viên tự đặt mật khẩu mới an toàn.
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+ 
+
+async function createUserAccount() {
+
+  const email = $('newUserEmail').value.trim();
+
+  const password = $('newUserPass').value;
+
+  const role = $('newUserRole').value;
+
+  const box = $('userMsg');
+
+  if (!email || password.length < 6) {
+
+    box.className = 'alert alert-warn'; box.textContent = 'Nhập email hợp lệ và mật khẩu ≥ 6 ký tự.'; box.classList.remove('hide'); return;
+
+  }
+
+  const { data, error } = await state.sbAdminHelper.auth.signUp({ email, password });
+
+  if (error) {
+
+    box.className = 'alert alert-danger'; box.textContent = 'Lỗi: ' + error.message; box.classList.remove('hide'); return;
+
+  }
+
+  if (role === 'admin' && data?.user?.id) {
+
+    const r = await state.sb.from('profiles').update({ role: 'admin' }).eq('id', data.user.id);
+
+    if (r.error) {
+
+      box.className = 'alert alert-warn'; box.textContent = 'Đã tạo tài khoản nhưng chưa đổi được quyền Admin: ' + r.error.message; box.classList.remove('hide'); return;
+
+    }
+
+  }
+
+  await openUsersView();
+
+  toast(`Đã tạo tài khoản ${email}!`, 'ok');
+
+}
+
+ 
+
+async function changeUserRole(id, role) {
+
+  const { error } = await state.sb.from('profiles').update({ role }).eq('id', id);
+
+  if (error) toast('Lỗi đổi quyền: ' + error.message, 'err');
+
+  else toast('Đã cập nhật quyền thành công.', 'ok');
+
+}
+
+ 
+
+async function sendResetLinkForUser(email) {
+
+  if (!confirm(`Gửi email đặt lại mật khẩu tới "${email}"?`)) return;
+
+  const redirectTo = getRecoveryRedirectUrl();
+
+  const opts = redirectTo ? { redirectTo } : undefined;
+
+  const { error } = await state.sb.auth.resetPasswordForEmail(email, opts);
+
+  if (error) toast('Lỗi gửi email đặt lại: ' + error.message, 'err');
+
+  else toast(`Đã gửi link đặt lại mật khẩu tới ${email}!`, 'ok');
+
+}
+
+ 
+
+function showActiveOrWelcome() {
+
+  if (state.curFile) { state.view = 'file'; renderFileList(); renderFileWorkspace(); }
+
+  else if (state.files.length) openFile(state.files[0].id);
+
+  else renderWelcome();
+
+}
+
+ 
+
+/* =====================================================================
+
+   DRAG & DROP ON SIDEBAR
+
+===================================================================== */
+
+(function initDragDrop() {
+
+  const dz = $('dropZone');
+
+  if (!dz) return;
+
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+
+  dz.addEventListener('drop', e => {
+
+    const files = e.dataTransfer?.files;
+
+    if (files?.length) handleFilesPicked(files, state.view === 'folder' ? state.curFolderId : null);
+
+  });
+
+})();
+
+ 
+
+/* =====================================================================
+
+   BOOTSTRAP
+
+===================================================================== */
+
+window.addEventListener('beforeunload', () => {
+
+  if (Object.keys(state.saveTimers).length) flushAllSaves();
+
+});
+
+ 
+
+(async function boot() {
+
+  const hasSb = initSupabaseClient();
+
+  if (hasSb) {
+
+    const isRecoveryHash = /type=recovery/i.test(window.location.hash || '');
+
+    state.sb.auth.onAuthStateChange(async (event, session) => {
+
+      if (event === 'PASSWORD_RECOVERY' && session) {
+
+        if (state.mode !== 'cloud') await enterCloudMode();
+
+        openPasswordModal(true);
+
+      }
+
+    });
+
+    try {
+
+      const { data } = await state.sb.auth.getSession();
+
+      if (data?.session) {
+
+        await enterCloudMode();
+
+        if (isRecoveryHash) openPasswordModal(true);
+
+      }
+
+    } catch (e) { console.warn('Session check skipped:', e); }
+
+  }
+
+})();
+
+</script>
+
+</body>
+
+</html>
